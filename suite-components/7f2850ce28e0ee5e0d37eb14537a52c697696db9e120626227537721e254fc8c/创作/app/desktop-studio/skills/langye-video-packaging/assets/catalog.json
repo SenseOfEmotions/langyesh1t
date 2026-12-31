@@ -1,0 +1,13 @@
+{
+  "峡谷地形": "峡谷地图/terrain.png",
+  "峡谷高度图": "峡谷地图/heights.png",
+  "打野": "分路图标/role-jungle.png",
+  "中路": "分路图标/role-mid.png",
+  "辅助": "分路图标/role-roam.png",
+  "对抗": "分路图标/role-top.png",
+  "发育": "分路图标/role-bottom.png",
+  "抵抗之靴": "装备图标/face-1422.png",
+  "追击刀锋": "装备图标/face-1523.png",
+  "贪婪之噬": "装备图标/face-1533.png",
+  "回响之杖": "装备图标/face-1233.png"
+}

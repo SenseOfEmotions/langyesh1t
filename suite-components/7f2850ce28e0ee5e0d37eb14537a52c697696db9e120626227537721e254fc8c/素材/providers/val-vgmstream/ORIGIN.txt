@@ -1,0 +1,9 @@
+vgmstream-cli WebAssembly r2168
+https://github.com/vgmstream/vgmstream/releases/tag/r2168
+
+vgmstream-cli.js and vgmstream-cli.wasm are the unmodified files from the
+upstream vgmstream-wasm.zip release. The release archive SHA-256 is
+93dad8bcedcd5bbad040128b84812ddb5afa1493751252823fb9aa7e1e268ef9.
+
+The upstream license is reproduced in COPYING from the r2168 source tree.
+https://github.com/vgmstream/vgmstream/blob/r2168/COPYING

@@ -1,0 +1,13 @@
+BiRefNet Lite · ONNX FP16
+
+Model and training code
+https://github.com/ZhengPeng7/BiRefNet
+
+ONNX conversion
+https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/blob/main/onnx/model_fp16.onnx
+
+SHA-256
+d39b897ceb16ae654c1731f3dba0cf9b368d9cae74b5a57459b455cc8bfec402
+
+License
+See BiRefNet-LICENSE.txt.

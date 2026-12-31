@@ -1,0 +1,15 @@
+Windows x64 GPU runtime for the Langye copy desk
+
+whisper-cli.exe is the unmodified whisper.cpp v1.8.2 CLI from the official Windows x64 archive.
+https://github.com/ggml-org/whisper.cpp/releases/tag/v1.8.2
+Archive SHA-256 b1514ebc099765e39fa37eb780b92a140a94c86bb0b3b3d98226b38825979732
+Executable SHA-256 dc1648751878e91acb5cfaa69bd85cff64ede44497a108844ad9d4f106cb14e8
+
+The native Vulkan DLLs are from the win-x64 build in Whisper.net.Runtime.Vulkan 1.9.0.
+https://www.nuget.org/packages/Whisper.net.Runtime.Vulkan/1.9.0
+https://github.com/sandrohanea/whisper.net/tree/1.9.0
+NuGet SHA-512 (Base64) JLygoCDUFHLKDvMNk54jD1ckhppFWMoR3a5l+WINm2txPs0xK7C+v98YVac+ytqz/yoewvGkS+xztmCHxtB5AA==
+Both projects use whisper.cpp commit 4979e04f5dcaccb36057e059bbaed8a2f5288315.
+ggml.dll is a byte-identical copy of ggml-whisper.dll under the import name used by the upstream CLI.
+Licenses are included in this directory. The system Vulkan driver is provided by the GPU vendor.
+The model is shared with the bundled CPU runtime in studio/runtime.

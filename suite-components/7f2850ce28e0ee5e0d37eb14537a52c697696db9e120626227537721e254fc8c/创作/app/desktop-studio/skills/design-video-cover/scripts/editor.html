@@ -1,0 +1,73 @@
+<!doctype html><!-- cover-studio -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; object-src 'none'">
+<title>封面工作稿</title>
+<style>
+:root{color-scheme:dark;--bg:#111215;--muted:#a9aaaf;--hi:#ffe0af;--line:#333438;--panel:#1c1d21}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f9f7f2;font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif}
+body,button,input,select{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,p{margin:0} h1{font-size:17px;letter-spacing:.06em;font-weight:650}h2{font-size:14px;font-weight:600}
+svg{display:block}button,select,input[type=text]{border:1px solid #404046;background:#292a2f;color:inherit;padding:8px 12px;border-radius:7px;font-size:13px}
+button,select{cursor:pointer}button{transition:background .12s;white-space:nowrap}button:hover{background:#393a40}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hi)}
+button:disabled{opacity:.55;cursor:progress}
+button.main{background:var(--hi);color:#1c1c1c;border-color:transparent;font-weight:700}button.main:hover{background:#fff1d6}
+header,.row,.seg,.down,.heading,footer{display:flex;align-items:center;gap:9px}
+header,.row,.heading,footer{justify-content:space-between}
+header{height:68px;padding:0 26px;border-bottom:1px solid var(--line);background:#18191c}
+header .heading{gap:15px} .mark{color:var(--hi)} .note,small,footer{color:var(--muted);font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100dvh - 68px)}
+article{display:grid;min-height:0;min-width:0;grid-template-rows:62px 1fr 46px;padding:0 26px}
+.seg{background:#24252a;border-radius:8px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 14px;font-weight:500;color:#c9c9cf;border-radius:6px}
+.seg button:hover{background:#37383e}.seg button[aria-pressed=true]{background:#ffe0af;color:#161616;font-weight:700}
+#stage canvas{cursor:grab;touch-action:none}#stage canvas.drag{cursor:grabbing}#stage.moving canvas{cursor:grabbing}
+#center{font-size:12px;padding:5px 9px}
+#hint{min-height:38px}
+#stage{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;position:relative;border-radius:4px;background:#141519}
+canvas{display:block;max-width:100%;max-height:100%;position:absolute;box-shadow:0 10px 30px #0006}
+#notice{color:#ffd6a1}aside{background:var(--panel);border-left:1px solid var(--line);padding:4px 22px 22px;overflow:auto}
+section{padding:18px 0;border-bottom:1px solid var(--line)}section:last-child{border:0}
+.heading{margin-bottom:10px}header .heading{margin:0}
+label{display:grid;align-items:center;gap:10px;grid-template-columns:58px 1fr;min-height:36px;margin:4px 0;font-size:13px;color:#ceced1}
+label input[type=text]{padding:7px 10px;color:#fff;min-width:0;width:100%}
+label.range{grid-template-columns:56px 1fr 42px;margin:0;min-height:32px}
+input[type=range]{accent-color:var(--hi);margin:0;width:100%;cursor:pointer;height:18px}
+output{font:12px Consolas,monospace;color:#f2e7d6;text-align:right}
+select{padding:5px 9px} .note{margin-top:11px;line-height:1.7}
+#settings{display:flex;flex-wrap:wrap;gap:8px}#settings button{flex:1 1 auto}
+#size{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+@media(max-width:800px){
+header{height:auto;padding:12px;flex-wrap:wrap}h1{font-size:15px}
+main{display:block;height:auto}article{padding:0 12px;grid-template-rows:56px min(64vh,125vw) auto}footer{min-height:40px}
+aside{overflow:visible;padding:0 18px;border:none}.seg button{padding:6px 10px}
+.down button{padding:8px}.down{gap:6px}.mark{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="heading"><svg class="mark" width="25" height="25" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 13V3H12M14 23H24V13M6 20L19 6M7 10V6H11M15 20H19V16" stroke="currentColor" stroke-width="2"/></svg><h1 id="name">封面工作稿</h1></div>
+ <div class="down"><button id="jpg" disabled>导出 JPG</button><button id="png" disabled class="main">导出 PNG</button></div>
+</header>
+<main>
+ <article>
+  <div class="row"><div class="seg" id="ratios" role="group" aria-label="画幅"></div><div class="seg" role="group" aria-label="版本"><button id="base">基础</button><button id="final">精修</button></div></div>
+  <div id="stage"><span id="loading">正在载入本地素材…</span></div>
+  <footer><span id="size"></span><span id="notice" role="status" aria-live="polite"></span></footer>
+ </article>
+ <aside>
+  <section><div class="heading"><h2>文字</h2><small>所有画幅同步</small></div><div id="words"></div><p class="note"><span id="fonts">新文字优先用本机同款字体，缺字时由浏览器替换。</span></p></section>
+  <section><div class="heading"><h2>构图</h2><div class="row"><select id="which" aria-label="选择图层"></select><button id="center" title="恢复所选图层在当前比例下的位置、缩放和旋转">复位</button></div></div>
+   <div id="layout"></div><p class="note" id="hint"></p></section>
+  <section><div class="heading"><h2>效果</h2><small>所有画幅同步</small></div><div id="fx"></div></section>
+  <section><div id="settings"><button id="save">保存参数</button><button id="open">载入参数</button><button id="reset">重置</button></div>
+  <input type="file" id="file" accept=".json" hidden>
+  <p class="note">导出当前画幅和版本。参数保存为本地文件，关闭前请保存修改。</p></section>
+ </aside>
+</main>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

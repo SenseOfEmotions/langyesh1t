@@ -1,0 +1,486 @@
+<!doctype html>
+<html data-suite-page="creator" lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f3" id="themeColorMeta">
+  <title>朗夜帧 · AI 导演创作台（不带预设版）</title>
+  <link rel="icon" href="/moon.webp">
+  <script>
+    (function(){
+      var t='light';
+      try{t=localStorage.getItem('langye.standalone.theme')||'light'}catch(e){}
+      if(t!=='dark'&&t!=='light')t='light';
+      document.documentElement.dataset.theme=t;
+      var m=document.getElementById('themeColorMeta');
+      if(m)m.content=t==='dark'?'#070708':'#f5f5f3';
+    })();
+  </script>
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/creator-video.css">
+<link rel="stylesheet" href="/motion-notes.css"><script src="/motion-notes.js"></script>
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true"></div>
+
+  <header class="mast">
+    <a href="#studio" class="brand">
+      <span class="brand-mark"><img src="/moon.webp" alt=""></span>
+      <span class="brand-text"><b>朗夜帧</b><small>STUDIO</small></span>
+    </a>
+
+    <nav aria-label="工作区">
+      <button data-page="studio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+        <span>创作台</span>
+      </button>
+      <button data-page="highlights">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>
+        <span>击杀秀专区</span>
+      </button>
+      <button type="button" data-page="ae">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c6 0 5-10 12-10M3 14l3 3-3 3-3-3zM18 3l4 4-4 4-4-4zM14 18h7m-3.5-3.5v7"/></svg>
+        <span>一键 AE 点缀</span>
+      </button>
+      <button data-page="library">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.5l5 2.5-5 2.5V9.5z"/></svg>
+        <span>参考片库</span>
+      </button>
+      <button data-page="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.4-9-8.7C1.5 8.5 3.6 5 7.2 5c2 0 3.6 1 4.8 2.6C13.2 6 14.8 5 16.8 5 20.4 5 22.5 8.5 21 11.8c-2 4.3-9 8.7-9 8.7z"/></svg>
+        <span>我的偏好</span>
+      </button>
+      <button data-page="covers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.3"/><path d="m5 17 5-5 3 3 3-4 4 6"/></svg><span>封面</span></button>
+      <button data-page="works">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 5v14M17 5v14M3 9.5h4M17 9.5h4M3 14.5h4M17 14.5h4"/></svg>
+        <span>作品</span>
+      </button>
+    </nav>
+
+    <div class="mast-right">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换浅色或深色外观" title="切换浅色 / 深色外观">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="theme-label">深色</span>
+      </button>
+      <span class="machine"><i></i> 本机算力在线</span>
+    </div>
+  </header>
+
+  <main id="workspace" aria-busy="true"><p class="loading-tip">正在载入本机参考库…</p></main>
+
+  <dialog id="modal">
+    <header>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-head-right">
+        <kbd class="kbd-hint">ESC</kbd>
+        <button class="icon" id="closeModal" aria-label="关闭">×</button>
+      </div>
+    </header>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <div id="notice" role="status"></div>
+
+  <template id="aeWindow">
+    <section class="ae-window" aria-labelledby="aeHeading">
+      <a href="/#ae" target="_blank" rel="noopener" class="ae-popout">独立打开 ↗</a>
+      <div class="ae-empty">
+        <svg class="ae-curve" viewBox="0 0 192 98" aria-hidden="true" fill="none" stroke="currentColor">
+          <path d="M12 80h50M130 18h50" opacity=".45"/>
+          <circle cx="62" cy="80" r="2.5"/><circle cx="130" cy="18" r="2.5"/>
+          <path d="M12 80C94 80 98 18 180 18" stroke-width="2"/>
+          <g fill="currentColor"><path d="M12 74l6 6-6 6-6-6zM180 12l6 6-6 6-6-6z"/></g>
+          <rect x="87" y="40" width="18" height="18" rx="2" transform="rotate(45 96 49)" fill="var(--ae-panel)" stroke-width="2"/>
+          <path d="M96 44l5 5-5 5-5-5z" fill="currentColor"/>
+        </svg>
+        <h1 id="aeHeading">一键 AE 点缀</h1>
+        <p>制作功能暂未开放</p>
+      </div>
+    </section>
+  </template>
+
+  <template id="project">
+    <link rel="stylesheet" href="/creator-theme.css">
+    <link rel="stylesheet" href="/creator-workspace.css">
+    <div class="studio-hero">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="kicker-dot"></span>AI 视觉导演工作台</div>
+        <h1 id="studioHeading">参考创作台</h1>
+        <details id="studioAnimationStandard" class="hint"><summary>原创动画标准</summary>
+          <div>正文动效的最低交付标准。 朗夜帧创作台的「正文动效」章节、单独制作的正文段落和正文返修，均以用户认可的《三人并中》双版融合精剪为完成度下限。取它的叙事、运动和可读性作标尺，题材、画风、道具和时长由本条内容决定。</div>
+          <div>把一句话里的因果演出来。 为每个关键讲解段写清观众先看到什么、哪个词触发动作、动作怎样改变结果。样片 00:07.42–00:12.58 是用户点名认可的例子。三人清线后，宫本的刀和安琪拉的道具分别接住金币，口播从 80% 讲到 75% 时，两摞各掉一枚。给观众留出看清结果的时间。连续几段若只是换标题、滑入图片或重复放大，挑出变化最重要的一段，重新编排主体动作。</div>
+          <div>画面和演示一起讲事。 游戏、操作教学等有实机的题材，以用户的原画面和原声为时间轴。能在现场看懂的动作直接展示。讲规则、路线或装备时，用同秒标注、分屏或同步小窗留住操作。比如 00:23 的峡谷路线沿真实地形抵达双边，00:47 的前景刀牌翻面、后景鞋牌留位，第三个空位随口播出现。检查标签与实际落点、装备与讲解对象是否对应。战绩、商店打开时及时收起会遮字的包装。人物素材选动作合拍、轮廓完整的一张。游戏英雄优先用合适的皮肤立绘，同一角色的立绘和包装头像保持一致。把脸、手持道具和主数字分开排。</div>
+          <div>按整幅画面验字。 横屏成片以约 390 像素显示宽度、原速、不放大试看。首眼能读到主结论，随后能辨清角色名、路名、装备名、数值和口播字幕。侧边放不下时先缩短说明、分拍呈现或重排主次，给最重要的字和物件腾出空间。数据变化落在对应发声处，给关键数字留出完整可读的一拍。</div>
+          <div>全片都要过线。 用代表段校准后，把正文开头、中段和后段逐段对回原声。检查相邻镜头的动作是否有区别、视线能否接上、特效退场时有没有叠字或闪回。结论重复或实战关键时刻，允许留给原画面呼吸。最终导出从头到尾原速带声复看，发现某段退回静态贴图、字太小或挡操作，修该段并连前后镜头复验。用户点名认可的动作，在返修时作为保留项。</div>
+          <div>从这一次的口播和素材立意。 先写清观众要记住的变化，再决定拿什么物件、动作和镜头演出来。用一个能贯穿相关段落的视觉想法，不同作品重新选题。先排好关键帧，让主体、光影、字号和留白形成明确的观看顺序。讲收益从 80% 到 75%，用一次清楚的变化让人看懂；慎用计数阵列、假木板、面板和重复贴标。用户否决整种呈现时，重新构图并交有声样片。</div>
+          <div>参考片用于学习做法和校准完成度。 实看连续动作，找出它如何引导注意力、安排前后景和交还实机。独立选择人物、贴图、构图、运镜和进退场。除非用户点名指定或要求复刻，避免沿用参考的英雄组合、皮肤、道具排法和整套镜头。片中事实与数字来自本条稿件或核实过的素材。</div>
+          <div>本地素材优先。 先看用户指定的素材和项目已有文件。王者英雄优先查本机“英雄抠图/王者荣耀”，核对原图、透明通道、清晰度、姿势、朝向和皮肤名称；同一角色有多个选择时，挑能配合本镜动作的一张。地图、装备、音频等也先查本地。已有合适贴图就直接使用；只有确实缺少素材且本次允许时才考虑生图。记录实际采用的源文件。遵守用户本次锁定的素材、原声、指定效果和用途。</div>
+          <div>让动作解释口播。 在实声关键词上安排起势、变化和落定。背景取自适合题材的场地、原画或光线；检查光源、材质和前后景是否属于同一空间。撤掉抢戏的装饰网格、塑料反光和粗糙的低模替身。材质反光随角度变化，遮挡和投影跟随物件，转场延续前镜的视线或动作。字幕能读，实机的重要操作和声音能辨认。</div>
+          <div>线条要带观众看见关系。 先定位实际起点、目标与运动方向，按地形和透视定路径。让线头有到达的一拍，尾部自然收住；用主次、粗细、透明度或局部反光引导视线。标签靠近对应对象，避开技能按钮、血条和字幕。逐帧看穿帮，再以原速和手机大小看一次，确认观众能说出“谁、对谁、做什么”。</div>
+          <div>讲解段落要有动作区别。 对齐参考中同一句完整口播，看主物件占多大、从哪进、哪一面朝观众、何时停稳。装备换级，让替换的物件翻转，仍有效的装备留在原位；讲未达成的条件，让进度停在门槛前。字幕保持稳定。主标题负责交代主题，计时负责交代节点，数值用翻动或退位呈现变化。连续三段若只是换字后以同一方式浮现，重新安排其中承担不同信息的动作。</div>
+          <div>把图文设计落实到整片。 用代表镜头校准标题字重、正文可读性、图标比例和字幕安全区，然后逐段落实。分线讲清参与者与例外，地图标出实际地点和方向，人物出场让观众认出英雄与位置，装备名称随对应物件运动。同一个位置沿用同一图标和强调色；每段按信息选择数量、排列及出现时机。</div>
+          <div>以实际成片验收。 先做关键画面和一段原速有声小样，与所选参考对齐同一句口播审看，再扩到全片。从头到尾回看导出的文件，检查信息、进退场、衔接和原声。修订另存；需要对比时清楚标出参考片和新作。</div>
+          <pre hidden style="white-space:pre-wrap;font:inherit" data-full-standard></pre>
+        </details>
+        <p id="studioLead">挑选心仪镜头与节奏，由导演引擎自动拆解质感、编排成片。</p>
+        <div class="output-range" role="group" aria-label="制作章节"><span>制作章节</span><label><input type="checkbox" data-section-pick="片头"><span>片头</span></label><label><input type="checkbox" data-section-pick="正文动效"><span>正文</span></label><label><input type="checkbox" data-section-pick="片尾"><span>片尾</span></label></div>
+        <small id="pickSectionsHint" class="hint" hidden>勾选要制作的章节，可多选。</small>
+      </div>
+      <div class="hero-controls">
+        <div class="mode-choice" aria-label="创作模式">
+          <button data-editmode="auto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"/></svg>
+            <span><b>自动模式</b><small>选风格，自动编排</small></span>
+          </button>
+          <button data-editmode="manual">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg>
+            <span><b>手动模式</b><small>定时间，逐段搭配</small></span>
+          </button>
+        </div>
+        <div class="head-actions">
+          <button class="subtle" data-action="mixProfiles">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/></svg>
+            <span>风格档案</span>
+          </button>
+          <button class="subtle accent-soft" data-action="import">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>收录参考</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="desk">
+      <div class="leftcol">
+        <section id="videoPresetDesk" class="surface-card" hidden></section>
+        <section id="feature" class="feature"></section>
+
+        <section class="block surface-card" id="chapterBlock">
+          <div class="sectionhead">
+            <div class="section-title">
+              <span class="section-badge">01</span>
+              <h2>章节时间轴</h2>
+            </div>
+            <div class="chapter-actions">
+              <button id="draftPlan" class="small" data-action="plan">AI 分配未锁时长</button>
+              <button class="textbtn" data-action="chapters">编辑章节 ↗</button>
+            </div>
+          </div>
+          <div id="timelineTrack" class="nle-timeline" aria-label="章节时间比例轨"></div>
+          <div id="scope" class="scopes"></div>
+          <div id="timingMessage" class="hint" role="status"></div>
+          <div id="planReview"></div>
+          <div id="chapterSettings" hidden></div>
+          <div id="chapterinfo" class="hint"></div>
+        </section>
+
+        <section class="block surface-card" id="referenceBlock">
+          <div class="sectionhead">
+            <div class="section-title">
+              <span class="section-badge">✦</span>
+              <h2 id="refheading">选择风格参考</h2>
+            </div>
+            <div class="ref-actions">
+              <button class="textbtn" id="offref" data-action="offref" hidden></button>
+              <button class="textbtn" data-action="clearref">恢复自动搭配</button>
+            </div>
+          </div>
+          <div id="styleSummary"></div>
+          <div class="tabs" id="roles"></div>
+          <div id="styleControls"></div>
+          <div class="cards" id="cards" data-ref-drop="studio"></div>
+        </section>
+      </div>
+
+      <aside class="setup">
+        <div class="sectionhead">
+          <div class="section-title">
+            <svg class="inspector-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <h2>成片设定</h2>
+          </div>
+          <button type="button" class="aspect aspect-btn" id="aspectBadge" data-action="toggleAspect" aria-expanded="false" title="点击切换画幅比例与导出清晰度">16∶9 · 1080p ⌄</button>
+        </div>
+
+        <div class="aspect-panel" id="aspectBar" hidden>
+          <div class="aspect-row" aria-label="画幅比例">
+            <button type="button" data-aspect="16:9">16∶9 <small>横屏</small></button>
+            <button type="button" data-aspect="9:16">9∶16 <small>竖屏</small></button>
+            <button type="button" data-aspect="1:1">1∶1 <small>方形</small></button>
+            <button type="button" data-aspect="4:5">4∶5 <small>社媒</small></button>
+          </div>
+          <div class="res-row" aria-label="导出清晰度">
+            <span>清晰度</span>
+            <button type="button" data-resolution="1080p">1080p 全高清</button>
+            <button type="button" data-resolution="720p">720p 轻量</button>
+          </div>
+          <div class="res-row ver-row" aria-label="一次生成版本数">
+            <span>出片版本</span>
+            <button type="button" data-versions="1">1 版</button>
+            <button type="button" data-versions="2">2 版对比</button>
+            <button type="button" data-versions="3">3 版抽卡</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <label for="title">作品名称</label>
+          <input id="title" maxlength="70" placeholder="未命名作品">
+
+          <label for="seconds"><span id="targetLabel">目标片长</span> <span id="durdisplay"></span></label>
+          <label class="duration-source"><span>片长依据</span><select id="durationSource"><option value="media">跟随所选视频</option><option value="manual">自定时长</option><option value="voice">跟随正文口播</option></select></label><small id="durationBasis" class="hint"></small>
+          <div id="durkeys" class="seg"></div>
+          <div class="customtime"><input id="seconds" type="number" min="0.001" step="any"><span>秒</span></div>
+        </div>
+
+        <div class="setup-group">
+          <div class="labelrow">
+            <label id="sourceLabel">正片素材</label>
+            <button class="textbtn" data-action="media">管理</button>
+          </div>
+          <button class="drop" data-action="media" id="sourceButton">＋ 添加视频或图片</button>
+          <div id="benchmarkField" class="body-voice" hidden>
+            <label id="benchmarkLabel">正文对标片 <small>可多选</small></label>
+            <div class="body-voice-pick benchmark-pick">
+              <label class="upload-track benchmark-drop">把对标视频拖到这里，或点击选择<input type="file" accept=".mp4,.mov,.webm,.mkv,.m4v,.avi" id="benchmarkUpload" multiple></label>
+              <details id="bodyBenchmark"><summary aria-label="选择正文对标片">从已有视频选择</summary><div id="benchmarkOptions" role="group" aria-labelledby="benchmarkLabel"></div></details>
+            </div>
+            <div id="benchmarkChosen" aria-label="已选正文对标片"></div>
+            <small id="benchmarkStatus" role="status"></small>
+            <button class="small" type="button" id="mapLibrary">地图素材库</button>
+          </div>
+          <div id="bodyVoice" class="body-voice" data-drop-input="bodyVoiceUpload" hidden>
+            <label for="bodyVoiceTrack"><span id="voiceRoleLabel">正文口播</span> <small>选填</small></label>
+            <div class="body-voice-pick"><select id="bodyVoiceTrack" aria-label="正文口播"></select><label class="upload-track"><span id="voiceUploadLabel">上传口播</span><input id="bodyVoiceUpload" type="file" accept="audio/*,video/*,.flac,.m4a,.mkv"></label></div>
+            <audio id="bodyVoicePlayer" controls preload="none" hidden></audio><small id="bodyVoiceStatus" role="status"></small>
+          </div>
+
+          <div class="labelrow">
+            <label for="copy"><span id="copyLabel">文案</span> <small>选填</small></label>
+            <button class="textbtn" data-action="copyhelp">按章写法</button>
+          </div>
+          <textarea id="copy" placeholder="把要出现在片中的文字贴在这里。留空时，由导演拟标题。"></textarea>
+          <div class="labelrow"><button type="button" id="editStudioFonts" class="small">常用字体</button></div>
+          <div id="bodyDirectionField">
+            <label for="bodyDirection">正文制作要求 <small>选填</small></label>
+            <textarea id="bodyDirection" rows="3" placeholder="例如：讲转线时放大地图，路线走完再切回实机；团战保留原声。"></textarea>
+            <small class="hint" id="bodyDirectionHint"></small>
+          </div>
+          <div class="cover-options"><label class="fx-auto make-cover"><input type="checkbox" id="studioCover"><span>成片可播放后，自动生成横竖两张封面</span></label><button type="button" id="studioCoverRefs" class="small">＋ 封面参考</button></div>
+        </div>
+
+        <details class="setup-group inspector-adv">
+          <summary><span>高级编排设置</span><small>偏好与引擎</small></summary>
+          <div class="adv-body">
+            <label class="switch"><input type="checkbox" id="personal"><span>使用我的风格偏好</span></label>
+            <label for="engine">编排方式</label>
+            <select id="engine">
+              <option value="ai">当前对话 AI 看参考与素材后编排</option>
+              <option value="local">当前对话执行快速试剪</option>
+            </select>
+            <p class="hint" id="engineinfo"></p>
+          </div>
+        </details>
+
+        <div class="director-telemetry" id="directorTelemetry" aria-live="polite">
+          <span class="tele-status"><i></i>就绪</span>
+          <span class="tele-sep">·</span>
+          <span id="teleEngine">Codex 导演</span>
+          <span class="tele-sep">·</span>
+          <span id="teleDur">0:15</span>
+          <span class="tele-sep">·</span>
+          <span id="teleMode">自动编排</span>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" class="subtle preview-plan-btn" data-action="previewPlan" title="渲染前先预览各章分镜、参考、时长与画幅">分镜预检</button>
+          <button class="primary generate" data-action="generate">
+            <span class="gen-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span>发到当前对话执行</span>
+            </span>
+            <b>↗</b>
+          </button>
+        </div>
+        <div id="latest" aria-live="polite"></div>
+      </aside>
+    </div>
+  </template>
+
+  <script>
+    (function(){
+      var btn=document.getElementById('themeToggle');
+      if(!btn)return;
+      function sync(){
+        var dark=document.documentElement.dataset.theme==='dark';
+        var label=btn.querySelector('.theme-label');
+        if(label)label.textContent=dark?'浅色':'深色';
+        btn.setAttribute('aria-pressed',String(dark));
+        var meta=document.getElementById('themeColorMeta');
+        if(meta)meta.content=dark?'#070708':'#f5f5f3';
+      }
+      sync();
+      btn.addEventListener('click',function(){
+        var root=document.documentElement;
+        root.classList.add('theme-switching');
+        var next=root.dataset.theme==='dark'?'light':'dark';
+        root.dataset.theme=next;
+        try{localStorage.setItem('langye.standalone.theme',next)}catch(e){}
+        sync();
+        requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.remove('theme-switching')})});
+      });
+
+      /* UI Craft Engine: Specular Glass + Universal Spring Gliders + Director Telemetry + Ambient Glow */
+      var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!reduced){
+        document.addEventListener('pointermove',function(ev){
+          if(document.body.classList.contains('nle-resizing'))return;
+          var card=ev.target&&ev.target.closest&&ev.target.closest('.surface-card,.setup');
+          if(!card)return;
+          var r=card.getBoundingClientRect();
+          card.style.setProperty('--mx',(ev.clientX-r.left).toFixed(1)+'px');
+          card.style.setProperty('--my',(ev.clientY-r.top).toFixed(1)+'px');
+        },{passive:true});
+      }
+
+      var gliders=[];
+      function bindGlider(container,cls){
+        if(!container||container.dataset.gliderBound)return;
+        container.dataset.gliderBound='1';
+        container.classList.add('has-glider');
+        var g=document.createElement('span');
+        g.className=cls||'nav-glider';
+        g.setAttribute('aria-hidden','true');
+        container.prepend(g);
+        var prev=null;
+        function move(){
+          if(!container.isConnected)return;
+          if(!container.contains(g)){
+            g.style.transition='none';
+            if(prev){
+              g.style.width=prev.w+'px';
+              g.style.height=prev.h+'px';
+              g.style.transform='translate('+prev.x+'px,'+prev.y+'px)';
+            }
+            container.prepend(g);
+            void g.offsetWidth;
+            g.style.transition='';
+          }
+          var on=container.querySelector('button.on');
+          if(!on||!on.offsetWidth){g.style.opacity='0';return}
+          var next={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight};
+          g.style.width=next.w+'px';
+          g.style.height=next.h+'px';
+          g.style.transform='translate('+next.x+'px,'+next.y+'px)';
+          g.style.opacity='1';
+          prev=next;
+        }
+        new MutationObserver(function(){requestAnimationFrame(move)}).observe(container,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+        gliders.push(move);
+        requestAnimationFrame(move);
+      }
+
+      bindGlider(document.querySelector('.mast nav'),'nav-glider');
+      window.addEventListener('resize',function(){gliders.forEach(function(fn){fn()})},{passive:true});
+
+      function syncTelemetry(){
+        var tele=document.getElementById('directorTelemetry');
+        if(!tele)return;
+        var dur=document.getElementById('durdisplay');
+        var eng=document.getElementById('engine');
+        var mode=document.querySelector('.mode-choice button.on b');
+        var src=document.getElementById('sourceButton');
+        var asp=document.getElementById('aspectBadge');
+        var te=document.getElementById('teleEngine');
+        var td=document.getElementById('teleDur');
+        var tm=document.getElementById('teleMode');
+        if(te&&asp)te.textContent=(asp.textContent||'16∶9 · 1080p').replace(/\s*⌄$/,'');
+        else if(te&&eng)te.textContent=eng.value==='local'?'本机快剪':'Codex 导演';
+        if(td&&dur)td.textContent=dur.textContent||'0:15';
+        if(tm){
+          var hasMedia=src&&src.textContent&&src.textContent.indexOf('已选')>=0;
+          var mLabel=mode?mode.textContent.replace('模式',''):'自动';
+          tm.textContent=mLabel+(document.querySelectorAll('[data-section-pick]:checked').length<3?' · 已选 '+document.querySelectorAll('[data-section-pick]:checked').length+' 章':hasMedia?' · 正片素材':' · 参考试剪');
+        }
+      }
+
+      var ws=document.getElementById('workspace');
+      if(ws){
+        function syncWorkspaceCraft(){
+          ws.querySelectorAll('.card').forEach(function(c){
+            var img=c.querySelector('.thumb img');
+            if(img&&img.getAttribute('src')){
+              c.style.setProperty('--poster-bg','url("'+img.getAttribute('src')+'")');
+            }
+          });
+          bindGlider(ws.querySelector('.mode-choice'),'seg-glider');
+          bindGlider(ws.querySelector('#durkeys'),'seg-glider');
+          syncTelemetry();
+        }
+        new MutationObserver(function(){requestAnimationFrame(syncWorkspaceCraft)}).observe(ws,{childList:true,subtree:true});
+        ws.addEventListener('change',function(){requestAnimationFrame(syncTelemetry)});
+        ws.addEventListener('click',function(){requestAnimationFrame(syncTelemetry)});
+        syncWorkspaceCraft();
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/ae-polish.css"><script src="/ae-polish.js"></script>
+  <script src="/send-mode.js"></script>
+  <link rel="stylesheet" href="/creator-models.css"><script src="/creator-models.js"></script>
+  <script src="/chat.js"></script>
+  <script src="/stylemix.js"></script>
+  <script src="/timeline.js"></script>
+  <script src="/cover-refs.js"></script>
+  <link rel="stylesheet" href="/cover-workshop.css"><script src="/cover-workshop.js"></script>
+  <script src="/cover.js"></script>
+
+<script type="text/plain" id="highlight-standard-text">
+# 击杀秀制作标准
+
+根据《八血反打》的剪辑与返修整理。先按真实交手选镜，再让音乐和效果服务于动作。本次用户指定的素材、速度、配乐和手选效果优先。
+
+## 一、先认清战果，再定出点
+
+逐条看录像，记下对手何时出现、何时开火、游戏何时给出结果。按画面区分击倒、击败、助攻和灭队。同一人先倒地、再被击败，要把两步连起来，让提示在正常播放时读得清，再换场。只录到击倒就如实呈现。看不清的战果留作待核，上屏文字只写有依据的内容。
+
+《八血反打》的白墙走道里，对手先倒下，约两秒后才出现“击中头部击败”。粉色狙击枪录像里的 45 米和 52 米都是击倒。
+
+## 二、靠选材卡点，交火保持原速
+
+把上传的录像当作候选池。按用户要的片长和音乐乐句，选几段能完整讲清的交手。先排对手入场、击中和结果，再移动整段的入点，让最有分量的一枪落在重拍。交火、游戏反馈按 1 倍速保留。确需压缩赶路、等待或治疗时才轻微提速，沿用本片约定时上限为 1.1 倍。
+
+等门缝里的人露头，有悬念，可以留；长时间对着箱子治疗，可以借相同门框或箱边接短。音乐重新变强时，优先接还在发展的交手。《八血反打》优化版把一次灭队落在约 43.69 秒的重拍上。
+
+## 三、转场前后各看一个动作
+
+先裸切试看。找前一镜最后可辨认的主体、运动方向和接下来要看的位置。人物贴近镜头、武器掠过、烟填满视野时，可以借现有动作切开；刀姿需要看清时先短停，再接下一镜已有的亮光。上一场已结束、下一镜从静止开始时，短压黑可以交代换场。
+
+《豪》里是烟先遮住台阶，才甩进新大厅；《3R》里是红门前先亮刀，再闪到室外；《816》里平台动作结束后压暗，再显出室内。移用这些做法时，先核对新素材是否真的有对应的烟、刀或前景。
+
+## 四、点射、击倒、击败要有轻重
+
+抖动顺着画面里枪口的实际运动走。点射优先保留原后坐力，击倒可轻震，确认击败或灭队再给更重的回弹。震后尽快落稳，让对手、准星和游戏播报都看得见。发光从真实火光、命中点或金属亮部起，强度随动作收回。
+
+48 米外的目标在镜圈里很小。《八血反打》先稳住第一次击倒的准星中心，把较重的回震留给随后确认击败的那一枪。
+
+## 五、片尾先完成动作，再做定格
+
+选有清楚起势和落姿的真镜头。遇到拔刀收尾，先让手原速起刀，刀展开时逐渐减慢，定在轮廓清楚的姿势。快门的第一下和定格同帧。把刀刃、刀柄和手套分层，单独给刀调色，手套保留原色，背景按远近虚化。需要流光时，让真实近景和手挡住光，检查刀尖和指缝的边缘。
+
+本片选了冷银刀刃，约 64.37 秒“咔嚓”后定住约 1.23 秒。这个时间和配色属于本片，下次按新动作和新音乐重新找。
+
+## 六、用导出的成片验收
+
+从头到尾原速带声回放，逐个检查切点前后一秒。看清对手了吗？能读到真实结果吗？下一镜第一眼应该看哪儿？再复听命中声、鼓点与快门是否落在对应动作上。发现提前切走、震糊准星、光穿过手或定格早于展刀，回到问题镜头修正，连前后一镜再验。
+</script>
+  <script src="/highlight-effects.js"></script>
+  <link rel="stylesheet" href="/delta-room.css"><script src="/delta-room.js"></script>
+  <script src="/highlights.js"></script>
+  <script src="/body-scope.js"></script>
+  <script src="/storyboard.js"></script>
+  <script src="/director-panel.js"></script>
+  <script src="/creator-workspace.js"></script>
+  <script src="/creator-video.js"></script>
+  <script src="/studio.js"></script>
+<link rel="stylesheet" href="/suite-glass.css"><script src="/suite-child.js"></script>
+</body>
+</html>

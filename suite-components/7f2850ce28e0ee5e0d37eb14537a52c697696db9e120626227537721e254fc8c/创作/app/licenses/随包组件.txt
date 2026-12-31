@@ -1,0 +1,6 @@
+组件许可证随各自目录保留。
+Python：runtime/python/LICENSE.txt，https://www.python.org/
+NumPy、SciPy、Pillow、OpenCV、PyAV、imageio-ffmpeg、Skia：runtime/python/Lib/site-packages 中各自的 dist-info 或 LICENSE 文件。
+FFmpeg：imageio-ffmpeg 提供的程序，https://github.com/imageio/imageio-ffmpeg ，https://ffmpeg.org/download.html ，参见 FFmpeg* 文件。
+语音识别：runtime/speech 中的模型、whisper.cpp、ggml、SDL 许可证。
+字体：Noto 字体的 OFL 和版权说明在本目录。具体效果优先使用收件人本机已有的对应字体，未安装时优先使用随包字形，因此字形在不同电脑上可能略有差异。

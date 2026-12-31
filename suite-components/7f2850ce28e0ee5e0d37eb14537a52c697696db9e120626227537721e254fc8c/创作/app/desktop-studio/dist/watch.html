@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朗夜帧 · 作品播放</title>
+<style>body{margin:0;background:#141519;color:#eee;font:16px system-ui}main{max-width:1200px;margin:5vh auto;padding:0 16px}video{width:100%;max-height:76vh;background:#000}button{margin:12px 10px 0 0;padding:8px 15px;font:inherit;cursor:pointer}p:empty{display:none}</style>
+<main><video controls playsinline></video><p role="status"></p><button data-action="play-external">用系统浏览器播放</button><button data-action="reveal">打开文件位置</button></main>
+<script>
+const key=location.pathname.split('/').pop(),v=document.querySelector('video'),note=document.querySelector('p');
+v.addEventListener('error',()=>{note.textContent='此浏览器无法播放这条视频。请用 Edge、Chrome 或本地播放器观看。'});
+v.src='/api/result/'+key;
+for(const b of document.querySelectorAll('button'))b.onclick=async()=>{
+ try{const r=await fetch('/api/job/'+b.dataset.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:key})});
+ const data=await r.json();if(!r.ok)throw Error(data.error);note.textContent=b.dataset.action==='reveal'?'已打开文件位置。':'已交给系统浏览器。'}
+ catch(err){note.textContent=err.message}
+};
+</script></html>

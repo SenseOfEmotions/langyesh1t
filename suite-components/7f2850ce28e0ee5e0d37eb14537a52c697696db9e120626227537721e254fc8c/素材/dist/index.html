@@ -1,0 +1,56 @@
+<!doctype html>
+<html data-suite-page="library" lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f4ef"><title>游戏素材库 · 发现</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="references.css"><link rel="stylesheet" href="video-quality.css"><link rel="stylesheet" href="library-downloads.css"><link rel="icon" href="data:,"></head>
+<body>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="#" id="brand" aria-label="游戏素材库首页"><span class="archive-logo" aria-hidden="true"><i></i><i></i><i></i></span>游戏素材库</a>
+<nav class="main-nav" aria-label="素材库导航"><button id="allGames" aria-current="page">发现</button><button id="referenceTab">视频参考</button><button id="favorites">我的收藏</button></nav>
+<div class="mast-actions"><details id="utility"><summary aria-label="工具菜单">•••</summary><div class="utility-menu"><span id="modeLabel">连接中</span><button id="refresh">刷新索引</button><button id="recipesBtn">按成片选材</button><button id="guide">下载说明</button></div></details></div></div></header>
+<main class="body" id="catalogMain">
+<section class="search-section"><div class="section-heading"><h1 id="title">发现素材</h1></div>
+<form class="query" id="searchForm" role="search"><i data-icon="search"></i><input id="q" type="search" aria-label="搜索全部素材" placeholder="搜素材，例如「21冠军」「李白语音」「三角洲 CG」" autocomplete="off"><button type="submit" aria-label="搜索" class="submit-query">↵</button></form></section>
+<section id="homeVideo" aria-labelledby="homeVideoTitle">
+<div class="home-video-bar"><div class="home-video-heading"><i data-icon="video"></i><div><h2 id="homeVideoTitle">抖音视频预览与下载</h2><p>抖音 · B 站 · 视频文件</p></div></div>
+<form id="homeVideoForm"><input id="homeVideoInput" type="text" aria-label="视频分享链接" placeholder="粘贴分享文案或视频链接" autocomplete="off" required><button type="submit">解析链接</button></form></div>
+<div id="lyLibraryTools"><details><summary>下载方式与 AIX</summary>
+<p>抖音会核对作品页和分享播放器公开提供的文件。其他支持的链接由 yt-dlp 解析，FFmpeg 处理音视频。仅保存你有权使用的素材。</p>
+<p>如果已安装 <a href="https://aixdownloader.com/zh/" rel="noopener noreferrer" target="_blank">AIX 浏览器扩展</a>，可点「打开原页」在浏览器里使用。剪辑台不会读取浏览器账号。</p>
+</details><span id="lyLinkActivity" role="status" hidden></span></div>
+<p id="homeVideoError" role="status" hidden></p><div id="homeVideoResult" class="ref-main" hidden><button type="button" id="homeVideoClose" class="ref-link">收起播放器</button></div>
+</section>
+<div id="games" class="game-shelf" aria-label="游戏大类"></div><div id="platforms" hidden></div>
+<section id="characterFilters" class="character-filters" aria-label="角色分类" hidden><label class="character-choice"><span id="characterLabel">英雄</span><select id="characterOwner" aria-label="按角色筛选"></select></label><div id="laneFilter" class="lane-filter" role="group" aria-label="按分路筛选"></div><div id="heroMatches" class="hero-matches" aria-label="匹配的角色" hidden></div></section>
+<div class="toolbar"><div class="tabs" id="kinds" aria-label="素材类型"><button data-kind="all">全部</button><button data-kind="cutout">人物抠图</button><button data-kind="poster">海报原画</button><button data-kind="icons">图标徽章</button><button data-kind="skins">皮肤</button><button data-kind="voice">角色语音</button><button data-kind="video">视频</button><button data-kind="sounds">音效</button><button data-kind="image">全部图片</button></div>
+<button class="filter" id="filtersBtn" aria-label="更多筛选" aria-expanded="false"><i data-icon="filter"></i>筛选</button></div>
+<div id="subgroups" class="subgroups" aria-label="素材子分类" hidden></div>
+<section class="refine" id="refine" hidden><label>来源范围<select id="origin"><option value="all">全部来源</option><option value="official">游戏官方</option><option value="community">社区图鉴</option><option value="github">GitHub</option></select></label><label>排序<select id="order"><option value="default">相关优先</option><option value="name">名称排序</option></select></label><button class="filter" id="alpha" aria-pressed="false">只看透明图</button></section>
+<div class="download-scope"><label><input type="checkbox" id="directOnly" checked> 只看文件和媒体播放页</label><a id="wideSearch" target="_blank" rel="noopener noreferrer" hidden>全网搜索 ↗</a></div>
+<div class="result-line"><div><h2 id="resultsHeading">精选素材</h2><span id="summary" aria-live="polite"></span></div><div class="owner-tools"><button id="findReferences" class="browse-group" hidden>去平台找参考</button><select id="voiceOwner" aria-label="按英雄筛选语音" hidden></select><button id="clear" hidden>重置</button></div></div>
+<div id="sourceStatus" role="status" hidden></div><section id="grid" aria-label="素材列表"></section><button id="more" class="secondary" hidden>加载更多</button>
+<section id="relatedRepos" hidden aria-label="GitHub 仓库"></section>
+</main>
+<main class="body ref-main" id="referenceMain" hidden>
+<header class="ref-heading"><h1>视频参考</h1><button id="refHelper" class="ref-link">网页取材助手</button></header>
+<form id="refForm" class="ref-query" role="search"><i data-icon="search"></i><input id="refInput" type="search" aria-label="参考关键词或视频分享链接" placeholder="输入剪辑关键词，或粘贴视频分享链接" autocomplete="off"><button id="refGo" type="submit">查找参考</button></form>
+<div class="ref-layout"><section id="refWork" class="ref-work" aria-label="视频取材">
+<div id="refSearch"><h2>去平台找参考</h2><div id="refTopics" class="ref-topics"></div><div id="refPlatforms" class="ref-platforms"></div></div>
+<article id="refResult" hidden>
+<div class="ref-source-line"><span id="refPlatform"></span><a id="lyOriginalPage" target="_blank" rel="noopener noreferrer" hidden>打开原页 ↗</a></div>
+<h2 id="refTitle"></h2><p id="refMeta" class="ref-meta"></p><p id="refMessage" role="status"></p>
+<div id="refPlayer"></div><p id="refLinkStatus" class="ref-meta" role="status"></p><div id="refFiles"></div><div class="ref-controls"><button type="button" id="refOnlineLinks" hidden>刷新链接</button><button type="button" id="refSave">收藏参考</button></div>
+<section id="refDownload" class="ref-block" hidden><h3>下载素材</h3>
+<div class="ref-options"><label>文件<select id="refFormat"></select></label><button type="button" class="ref-primary" id="refDownloadBtn">下载所选文件</button></div>
+<details id="refClip"><summary>只导出一个片段</summary><div class="ref-time-fields"><label>起点<input id="refStart" placeholder="00:00" aria-label="片段起点"></label><label>终点<input id="refEnd" placeholder="视频结尾" aria-label="片段终点"></label></div></details></section>
+<details class="ref-block" id="refMarkers" open><summary>时间点笔记</summary><form id="refMarkForm" class="ref-marker-form"><label>时间<input id="refTime" value="00:00" aria-label="笔记时间点"></label><label>备注<input id="refText" maxlength="350" required placeholder="例如：击杀定格后接音效"></label><button type="submit">记下</button></form><div id="refMarkList"></div></details>
+</article>
+<section id="refTask" aria-live="polite" hidden><strong id="refTaskTitle"></strong><span id="refTaskStatus"></span><a id="refFile" hidden download>保存文件</a><button id="refCancel" hidden>取消</button></section></section>
+<aside class="ref-board"><header><h2>我的参考单</h2><button class="ref-link" id="refExport" hidden>导出 CSV</button></header><div id="refList"></div></aside></div>
+</main>
+<dialog id="refHelp"><div class="detail-head"><span>网页取材助手</span><button class="icon-btn" data-close aria-label="关闭助手说明"><i data-icon="close"></i></button></div><div class="help-body"><h2>从正在看的网页取材</h2><p>在 Chrome 或 Edge 的扩展管理页打开「开发者模式」，点「加载已解压的扩展程序」，选择分发包里的「网页取材助手」文件夹。每台电脑只需设置一次。</p><p>播放视频后，点浏览器工具栏的「网页取材助手」。可将页面或选中的媒体发到素材库，或直接下载可见的文件。你已安装的 AIX 也可以继续在原网页使用。</p><p>部分平台只提供内嵌预览。遇到分段播放或平台限制时，可用原页提供的下载选项，或在素材库记录时间点。</p></div></dialog>
+<dialog id="linkDialog"><div class="detail-head"><span>素材预览与下载</span><button class="icon-btn" data-close aria-label="关闭下载链接"><i data-icon="close"></i></button></div><div class="help-body"><h2 id="linkTitle"></h2><p id="linkStatus" role="status"></p><div id="linkPreview"></div><div id="linkResults"></div><div id="linkOptions" class="detail-actions"></div></div></dialog>
+<dialog id="onlineDetail"><div class="detail-head"><span id="onlineGroup"></span><button class="icon-btn" data-close aria-label="关闭预览"><i data-icon="close"></i></button></div><div class="online-body"><div id="onlineStage" class="stage checker"></div><div><h2 id="onlineTitle"></h2><p id="onlineNote"></p><div id="onlineActions" class="detail-actions"></div></div></div></dialog>
+<dialog id="help"><div class="detail-head"><span>下载说明</span><button class="icon-btn" data-close aria-label="关闭"><i data-icon="close"></i></button></div><div class="help-body"><h2>选中需要的素材再下载</h2><p>站内搜索覆盖已接入的游戏官网、社区和素材目录。粘贴视频分享链接可在库内预览；素材卡上的「预览与下载」会显示原站地址和可用预览。点「复制链接」可交给剪辑工具，点「保存文件」或「保存到电脑」才会下载。按 Ctrl + J 可查看下载记录。</p><p>皮肤可分别下载原图或透明 PNG。来源链接可在素材详情中查看。收藏只在当前浏览器保存条目信息。</p></div></dialog>
+<dialog id="recipes"><div class="detail-head"><span>按成片选材</span><button class="icon-btn" data-close aria-label="关闭选材参考"><i data-icon="close"></i></button></div><div id="recipeBody" class="help-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="library-downloads.js"></script><script src="roster.js"></script><script src="hok-lanes.js"></script><script src="taxonomy.js"></script><script src="phrases.js"></script><script src="app.js"></script><script src="media-preview.js?v=2"></script><script src="asset-links.js?v=20261205-2"></script><script src="video-quality.js"></script><script src="references.js?v=20261205-2"></script><script src="/suite-child.js"></script><script src="local-stock.js"></script><script src="discovery-ui.js?v=20261205-2"></script><link rel="stylesheet" href="/suite-glass.css"><link rel="stylesheet" href="/local-stock.css">
+</body></html>

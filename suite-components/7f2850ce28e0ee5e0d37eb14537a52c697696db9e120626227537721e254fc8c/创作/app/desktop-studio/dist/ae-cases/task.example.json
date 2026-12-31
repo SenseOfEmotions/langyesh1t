@@ -1,0 +1,60 @@
+{
+  "schema": "langye.ae-polish/v1",
+  "mode": "manual",
+  "edition": "pro",
+  "source": {
+    "name": "original.mp4",
+    "path": "media/original.mp4",
+    "width": 1280,
+    "height": 720,
+    "duration": 2.5,
+    "fps": 60,
+    "fpsConfirmed": true
+  },
+  "items": [
+    {
+      "uid": "ly-wheel-01",
+      "effectId": "P01",
+      "name": "七彩轮光",
+      "enabled": true,
+      "locked": true,
+      "start": 0.1,
+      "peak": 0.47,
+      "end": 1.1,
+      "shape": "oval",
+      "strength": 0.81,
+      "protect": [
+        [
+          0.0,
+          0.82,
+          1.0,
+          1.0
+        ]
+      ],
+      "attach": "edge",
+      "tilt": 0.0,
+      "feather": 0.8,
+      "orbit": [
+        0.5,
+        0.5,
+        0.171,
+        0.305,
+        139,
+        211
+      ],
+      "radius": [
+        0.029,
+        0.053
+      ],
+      "to": [
+        0.668,
+        0.445
+      ],
+      "from": [
+        0.371,
+        0.7
+      ]
+    }
+  ],
+  "notes": "保持原标正面，光沿外缘移动，口号区保持干净。"
+}

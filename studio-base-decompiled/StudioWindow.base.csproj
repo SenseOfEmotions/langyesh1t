@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>StudioWindow</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net40</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Langye.ico" />
+    <EmbeddedResource Include="Langye.ico" LogicalName="Langye.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.WebView2.WinForms">
+      <HintPath>..\..\..\..\..\..\..\baidunetdiskdownload\朗夜帧公开版\独立数据\Local\朗夜帧剪辑室-防篡改内测\程序缓存\8dda958b545a5cfe82c7ec7cfe8a25e23178394623d3d74650fd708c57aa9023\Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>..\..\..\..\..\..\..\baidunetdiskdownload\朗夜帧公开版\独立数据\Local\朗夜帧剪辑室-防篡改内测\程序缓存\8dda958b545a5cfe82c7ec7cfe8a25e23178394623d3d74650fd708c57aa9023\Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

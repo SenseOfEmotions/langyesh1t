@@ -1,0 +1,10 @@
+案例基于用户提供的朗夜帧月标及项目中的演示动画。请按素材许可范围使用。
+Music: Conquer by Shane Ivers - https://www.silvermansound.com
+https://www.youtube.com/watch?v=Yz_Yjxz_N7U
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+配乐经剪选和混音用于同镜头对比。实际点缀时保留用户自己的声音。
+效果说明参考 Adobe After Effects 效果列表、Cycore 预装效果说明和 Boris FX Sapphire 效果索引。
+https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/effects-and-animation-presets/effect-list.html
+https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/cycore-plugins.html
+https://borisfx.com/documentation/sapphire/ae/picture-index/
+包内不包含任何 Adobe 或第三方商业插件及其许可证。

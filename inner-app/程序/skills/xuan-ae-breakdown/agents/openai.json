@@ -1,0 +1,7 @@
+{
+  "interface": {
+    "display_name": "轩 · AE 工程拆解",
+    "short_description": "先连通 AE，再按原比例构建双台、空对象与关键帧曲线并验收",
+    "default_prompt": "用 $xuan-ae-breakdown 先完成 Codex 与 AE 的 MCP 握手，再按原始比例拆成双台可编辑工程，用多层空对象和曲线控制运动，只交工程。"
+  }
+}

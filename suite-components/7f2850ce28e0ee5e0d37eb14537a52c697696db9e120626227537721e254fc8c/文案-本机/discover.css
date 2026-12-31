@@ -1,0 +1,49 @@
+aside{overflow-y:auto}
+#localTools{margin-top:auto;padding:12px 4px 0;font-size:13px}
+#localTools summary{cursor:pointer;padding:6px;color:var(--muted)}
+#localTools button,#localTools a{display:block;text-align:left;padding:7px;background:none;color:var(--purple);border:0;font-size:13px}
+#localStatus{display:block;overflow-wrap:anywhere}
+.asidefoot{margin-top:12px}
+.backupLine{text-align:right;margin-bottom:12px}
+.trendFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:12px}
+.trendFilters label,.trendFilters select{min-width:0;max-width:100%}
+#trendHistory{max-width:55%;font-size:13px}
+#trendSummary:not(:empty){margin:15px 0;padding:15px 18px;line-height:1.75;background:#f1eefe;border-left:3px solid #8462d4;border-radius:8px}
+.trendRow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:start;gap:14px;border-top:1px solid var(--line);padding:19px 2px}
+.position{color:var(--muted);font-size:19px;font-variant-numeric:tabular-nums}
+.trendRow:nth-child(-n+3) .position,.likeCount{color:var(--purple)}
+.likeCount{font-size:16px;font-variant-numeric:tabular-nums}
+.trendRow small,.trendRow p{color:var(--muted);overflow-wrap:anywhere}
+.trendRow p{line-height:1.7;margin:7px 0}
+.trendTitle{display:block;font-size:17px;color:var(--ink);font-weight:650;text-decoration:none;overflow-wrap:anywhere;margin:6px 0}
+.trendTitle:hover{text-decoration:underline}
+.playerActions,.rankTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rankTools .secondary{padding:7px 13px}
+.chapter{border-left:2px solid #c7b8ee;padding:0 14px;margin:18px 0;font-size:14px;line-height:1.7}
+.chapter strong{color:var(--purple)}
+.chapter .edit{color:#254f49;font-weight:600}
+.study p.copyBody{line-height:1.95;font-size:16px}
+.study>.figures,.study>.link{margin-top:14px}
+.shotDrop{border:1px dashed #b2a4da;padding:12px 18px;background:#f8f7fc;border-radius:12px;margin-top:14px}
+.shotDrop .link{margin-left:14px}
+.biliPlayer{width:100%;aspect-ratio:16/9;border:0;margin:10px 0}
+#studyTabs{overflow-x:auto}
+#studyTabs button{white-space:nowrap;flex:none}
+@media(max-width:760px){
+ #localTools{padding:0;font-size:12px;text-align:right}
+ #localTools[open]{text-align:left}
+ nav button{white-space:nowrap}
+ nav{overflow-x:auto}
+ .trendRow{grid-template-columns:22px minmax(0,1fr);gap:8px;position:relative}
+ .trendRow small{display:block;padding-right:88px}
+ .likeCount{position:absolute;right:0;top:18px;font-size:14px}
+ .trendFilters{gap:6px}
+ .trendFilters select{padding-inline:5px;font-size:13px}
+ .figures strong{font-size:15px}
+ #studyTabs{gap:9px}
+ #studyTabs button{font-size:13px}
+}
+
+#creatorForm{display:grid;gap:12px} #creatorForm .primary{justify-self:start} .creatorWork{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)} .creatorWork strong{flex:1 1 220px} #creatorDetail details{margin:15px 0} #creatorDetail textarea{display:block;width:100%;margin:8px 0}
+
+.creatorPick{display:flex;align-items:center;gap:10px;flex:1 1 240px;cursor:pointer}.creatorPick input{width:auto;flex:0 0 auto}.creatorPick strong{min-width:0;overflow-wrap:anywhere}#creatorDetail>.dyButtons{margin:12px 0}#creatorDetail>.check{padding:6px 0}

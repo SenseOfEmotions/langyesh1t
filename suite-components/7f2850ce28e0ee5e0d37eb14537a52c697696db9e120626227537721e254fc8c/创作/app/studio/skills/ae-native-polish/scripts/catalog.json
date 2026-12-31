@@ -1,0 +1,3844 @@
+{
+ "edition": "native",
+ "recipes": [
+  {
+   "id": "N01",
+   "key": "native",
+   "name": "银边呼吸",
+   "family": "光与反射",
+   "purpose": "选水平方向的高光，轻轻抬亮后退回原值。",
+   "kind": "light",
+   "level": 78,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.16,
+     0.5680000000000001
+    ],
+    "to": [
+     0.84,
+     0.35200000000000004
+    ],
+    "radius": [
+     0.094,
+     0.416
+    ],
+    "tilt": 19,
+    "feather": 0.32,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "CCC6FF",
+    "ink": "000000",
+    "attach": "guide"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Glo2",
+       [
+        [
+         "0002",
+         142
+        ],
+        [
+         "0003",
+         "52u"
+        ],
+        [
+         "0004",
+         1.28
+        ],
+        [
+         "0005",
+         3
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         82
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Glo2",
+    "ADBE Tint"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     100,
+     114,
+     132
+    ],
+    "fps": 60
+   },
+   "subject": "word"
+  },
+  {
+   "id": "N02",
+   "key": "prism-orbit",
+   "name": "彩弧绕标",
+   "family": "光与反射",
+   "purpose": "用弧形路径带动原生辉光和三色调，保住标志正面。",
+   "kind": "light",
+   "level": 94,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.048,
+     0.064
+    ],
+    "feather": 0.94,
+    "orbit": [
+     0.5,
+     0.5,
+     0.171,
+     0.301,
+     159,
+     221
+    ],
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "9CEAFF",
+    "ink": "000000",
+    "attach": "guide"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Glo2",
+       [
+        [
+         "0002",
+         102
+        ],
+        [
+         "0003",
+         "37u"
+        ],
+        [
+         "0004",
+         1.77
+        ],
+        [
+         "0005",
+         3
+        ]
+       ]
+      ],
+      [
+       "ADBE Tritone",
+       [
+        [
+         "0001",
+         "#76EFFF",
+         "#FF9587",
+         "#C291FF"
+        ],
+        [
+         "0002",
+         "#1261F4",
+         "#B1447D",
+         "#005EAB"
+        ],
+        [
+         "0003",
+         "#000000"
+        ]
+       ]
+      ],
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "3u"
+        ],
+        [
+         "0002",
+         1
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 79,
+     "blend": "normal",
+     "label": "弧上彩光"
+    },
+    {
+     "chain": [
+      [
+       "ADBE Glo2",
+       [
+        [
+         "0002",
+         112
+        ],
+        [
+         "0003",
+         "9u"
+        ],
+        [
+         "0004",
+         1.63
+        ],
+        [
+         "0005",
+         3
+        ]
+       ]
+      ],
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "52u"
+        ],
+        [
+         "0002",
+         2
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "#000000"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         93
+        ]
+       ]
+      ]
+     ],
+     "alpha": 85,
+     "blend": "normal",
+     "label": "细反光"
+    }
+   ],
+   "plugins": [
+    "ADBE Glo2",
+    "ADBE Tritone",
+    "ADBE Gaussian Blur 2",
+    "ADBE Tint"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     4,
+     24,
+     61
+    ],
+    "fps": 60
+   },
+   "subject": "emblem"
+  },
+  {
+   "id": "N03",
+   "key": "spec-streak",
+   "name": "切缝横芒",
+   "family": "光与反射",
+   "purpose": "只从亮点拉出一条窄横线，适合金属和护目镜。",
+   "kind": "light",
+   "level": 76,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.16,
+     0.41
+    ],
+    "to": [
+     0.86,
+     0.197
+    ],
+    "radius": [
+     0.055,
+     0.053
+    ],
+    "feather": 0.86,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FF799D",
+    "ink": "000000",
+    "attach": "guide"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Glo2",
+       [
+        [
+         "0002",
+         118
+        ],
+        [
+         "0003",
+         "9u"
+        ],
+        [
+         "0004",
+         1.56
+        ],
+        [
+         "0005",
+         3
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         100
+        ]
+       ]
+      ],
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "206u"
+        ],
+        [
+         "0002",
+         2
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 93,
+     "blend": "normal",
+     "label": ""
+    },
+    {
+     "chain": [
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "23u"
+        ],
+        [
+         "0002",
+         2
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         89
+        ]
+       ]
+      ]
+     ],
+     "alpha": 82,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Glo2",
+    "ADBE Tint",
+    "ADBE Gaussian Blur 2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     5,
+     17,
+     36
+    ],
+    "fps": 60
+   },
+   "subject": "visor"
+  },
+  {
+   "id": "N04",
+   "key": "lens-nick",
+   "name": "擦镜一瞬",
+   "family": "光与反射",
+   "purpose": "暖色镜面反光斜掠过湿地或器材，避免停在脸上。",
+   "kind": "light",
+   "level": 62,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.184,
+     0.59
+    ],
+    "to": [
+     0.713,
+     0.417
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FFD699",
+    "ink": "000000"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Lens Flare",
+       [
+        [
+         "0001",
+         "@a",
+         "@b"
+        ],
+        [
+         "0002",
+         12,
+         94,
+         15
+        ],
+        [
+         "0004",
+         2
+        ],
+        [
+         "0003",
+         7
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         51
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": "",
+     "solid": true
+    }
+   ],
+   "plugins": [
+    "ADBE Lens Flare",
+    "ADBE Tint"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     6,
+     24,
+     54
+    ],
+    "fps": 60
+   },
+   "subject": "lunar"
+  },
+  {
+   "id": "N05",
+   "key": "contour-neon",
+   "name": "轮廓走电",
+   "family": "光与反射",
+   "purpose": "从运动轮廓抽出细电光，沿边界擦过。",
+   "kind": "light",
+   "level": 86,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.16,
+     0.54
+    ],
+    "to": [
+     0.84,
+     0.46
+    ],
+    "radius": [
+     0.132,
+     0.52
+    ],
+    "tilt": 31,
+    "feather": 0.38,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "7EF6E2",
+    "ink": "000000"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Find Edges",
+       [
+        [
+         "0001",
+         1
+        ],
+        [
+         "0002",
+         0
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         100
+        ]
+       ]
+      ],
+      [
+       "ADBE Glo2",
+       [
+        [
+         "0002",
+         60
+        ],
+        [
+         "0003",
+         "12u"
+        ],
+        [
+         "0004",
+         1.13
+        ],
+        [
+         "0005",
+         2
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Find Edges",
+    "ADBE Tint",
+    "ADBE Glo2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     37,
+     69
+    ],
+    "fps": 60
+   },
+   "subject": "sky"
+  },
+  {
+   "id": "N06",
+   "key": "ice-bloom",
+   "name": "逆光扩散",
+   "family": "光与反射",
+   "purpose": "让远景天光从地平线向外晕开，文字与人影保持清楚。",
+   "kind": "light",
+   "level": 59,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.22,
+     0.561
+    ],
+    "to": [
+     0.772,
+     0.585
+    ],
+    "radius": [
+     0.153,
+     0.074
+    ],
+    "feather": 0.79,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "8CBFFF",
+    "ink": "000000"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Exposure2",
+       [
+        [
+         "0003",
+         0.68
+        ],
+        [
+         "0005",
+         1.0
+        ]
+       ]
+      ],
+      [
+       "ADBE Glo2",
+       [
+        [
+         "0002",
+         124
+        ],
+        [
+         "0003",
+         "146u"
+        ],
+        [
+         "0004",
+         1.54
+        ],
+        [
+         "0005",
+         3
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         83
+        ]
+       ]
+      ],
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "17u"
+        ],
+        [
+         "0002",
+         1
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Exposure2",
+    "ADBE Glo2",
+    "ADBE Tint",
+    "ADBE Gaussian Blur 2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     22,
+     43,
+     61
+    ],
+    "fps": 60
+   },
+   "subject": "lunar"
+  },
+  {
+   "id": "N07",
+   "key": "chalk",
+   "name": "黑纸银线",
+   "family": "轮廓与印刷",
+   "purpose": "先抽出器材轮廓，再恢复真实材质。",
+   "kind": "detail",
+   "level": 99,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.21,
+     0.5
+    ],
+    "to": [
+     0.8,
+     0.5
+    ],
+    "radius": [
+     0.192,
+     0.496
+    ],
+    "tilt": -23,
+    "feather": 0.21,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "C2F1FF",
+    "ink": "100B21"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Find Edges",
+       [
+        [
+         "0001",
+         1
+        ],
+        [
+         "0002",
+         0
+        ]
+       ]
+      ],
+      [
+       "ADBE Exposure2",
+       [
+        [
+         "0003",
+         0.75
+        ],
+        [
+         "0005",
+         1.0
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         100
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         3.1
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Find Edges",
+    "ADBE Exposure2",
+    "ADBE Tint",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     37,
+     69
+    ],
+    "fps": 60
+   },
+   "subject": "sew"
+  },
+  {
+   "id": "N08",
+   "key": "lino",
+   "name": "双色木刻",
+   "family": "轮廓与印刷",
+   "purpose": "把高反差大字印成两版，保持轮廓硬朗。",
+   "kind": "detail",
+   "level": 97,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.164,
+     0.46
+    ],
+    "to": [
+     0.825,
+     0.524
+    ],
+    "radius": [
+     0.233,
+     0.525
+    ],
+    "tilt": -16,
+    "feather": 0.029,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FCEBB9",
+    "ink": "421237"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "1.2u"
+        ],
+        [
+         "0002",
+         1
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ],
+      [
+       "ADBE Threshold2",
+       [
+        [
+         "0001",
+         0.335
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         100
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         4.1
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Gaussian Blur 2",
+    "ADBE Threshold2",
+    "ADBE Tint",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     37,
+     69
+    ],
+    "fps": 60
+   },
+   "subject": "shine"
+  },
+  {
+   "id": "N09",
+   "key": "silver-press",
+   "name": "凹版压字",
+   "family": "轮廓与印刷",
+   "purpose": "压出笔画的阴面和亮面，光线随压印方向移动。",
+   "kind": "detail",
+   "level": 92,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.144,
+     0.457
+    ],
+    "to": [
+     0.821,
+     0.412
+    ],
+    "radius": [
+     0.132,
+     0.496
+    ],
+    "tilt": 19,
+    "feather": 0.113,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FCF5EF",
+    "ink": "16131C"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Emboss",
+       [
+        [
+         "0001",
+         -41,
+         52
+        ],
+        [
+         "0002",
+         "4u"
+        ],
+        [
+         "0003",
+         198
+        ],
+        [
+         "0004",
+         4
+        ]
+       ]
+      ],
+      [
+       "ADBE Tritone",
+       [
+        [
+         "0001",
+         "@tint"
+        ],
+        [
+         "0002",
+         "#494957"
+        ],
+        [
+         "0003",
+         "@ink"
+        ],
+        [
+         "0004",
+         0
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         1.89
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Emboss",
+    "ADBE Tritone",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     29,
+     58
+    ],
+    "fps": 60
+   },
+   "subject": "word"
+  },
+  {
+   "id": "N10",
+   "key": "bleed",
+   "name": "套印溢边",
+   "family": "轮廓与印刷",
+   "purpose": "让两次套印沿相反方向离开字边，再收回轮廓。",
+   "kind": "detail",
+   "level": 88,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.157,
+     0.38
+    ],
+    "to": [
+     0.793,
+     0.512
+    ],
+    "radius": [
+     0.21,
+     0.431
+    ],
+    "tilt": 4,
+    "feather": 0.095,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Threshold2",
+       [
+        [
+         "0001",
+         0.39
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "#320B76"
+        ],
+        [
+         "0002",
+         "#EF4368"
+        ],
+        [
+         "0003",
+         100
+        ]
+       ]
+      ]
+     ],
+     "alpha": 91,
+     "blend": "normal",
+     "label": "",
+     "offset": [
+      0,
+      0,
+      -16,
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "chain": [
+      [
+       "ADBE Threshold2",
+       [
+        [
+         "0001",
+         0.39
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "#130532"
+        ],
+        [
+         "0002",
+         "#5DFFC9"
+        ],
+        [
+         "0003",
+         100
+        ]
+       ]
+      ]
+     ],
+     "alpha": 88,
+     "blend": "difference",
+     "label": "",
+     "offset": [
+      0,
+      0,
+      18,
+      -2,
+      0,
+      0
+     ]
+    }
+   ],
+   "plugins": [
+    "ADBE Threshold2",
+    "ADBE Tint"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     37,
+     69
+    ],
+    "fps": 60
+   },
+   "subject": "count"
+  },
+  {
+   "id": "N11",
+   "key": "poster",
+   "name": "色阶版画",
+   "family": "轮廓与印刷",
+   "purpose": "以三个明暗层次提取人像或产品，短拍后回原色。",
+   "kind": "detail",
+   "level": 97,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FFECBF",
+    "ink": "150E2C"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Black&White",
+       []
+      ],
+      [
+       "ADBE Exposure2",
+       [
+        [
+         "0003",
+         0.86
+        ],
+        [
+         "0005",
+         1.31
+        ]
+       ]
+      ],
+      [
+       "ADBE Posterize",
+       [
+        [
+         "0001",
+         6
+        ]
+       ]
+      ],
+      [
+       "ADBE Tritone",
+       [
+        [
+         "0001",
+         "@tint"
+        ],
+        [
+         "0002",
+         "#B54636"
+        ],
+        [
+         "0003",
+         "@ink"
+        ],
+        [
+         "0004",
+         0
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         2.405
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Black&White",
+    "ADBE Exposure2",
+    "ADBE Posterize",
+    "ADBE Tritone",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     2,
+     37,
+     73
+    ],
+    "fps": 60
+   },
+   "subject": "visor"
+  },
+  {
+   "id": "N12",
+   "key": "rake",
+   "name": "斜纹印刷",
+   "family": "轮廓与印刷",
+   "purpose": "用一束细条纹在色块上逐行显影。",
+   "kind": "detail",
+   "level": 95,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.06,
+     0.535
+    ],
+    "to": [
+     0.703,
+     0.422
+    ],
+    "radius": [
+     0.229,
+     0.541
+    ],
+    "tilt": -18,
+    "feather": 0.186,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "EDFE54",
+    "ink": "210C3D"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         96
+        ]
+       ]
+      ],
+      [
+       "ADBE Venetian Blinds",
+       [
+        [
+         "0001",
+         37
+        ],
+        [
+         "0002",
+         -36
+        ],
+        [
+         "0003",
+         "15u"
+        ],
+        [
+         "0004",
+         "1u"
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         1.7
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Tint",
+    "ADBE Venetian Blinds",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     37,
+     69
+    ],
+    "fps": 60
+   },
+   "subject": "flag"
+  },
+  {
+   "id": "N13",
+   "key": "echo",
+   "name": "节拍残像",
+   "family": "速度与时间",
+   "purpose": "保留前几帧的位置，让高速字形带出尾迹。",
+   "kind": "detail",
+   "level": 90,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.488,
+     0.48
+    ],
+    "to": [
+     0.488,
+     0.48
+    ],
+    "radius": [
+     0.404,
+     0.52
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Echo",
+       [
+        [
+         "0001",
+         "-2f"
+        ],
+        [
+         "0002",
+         3
+        ],
+        [
+         "0003",
+         1
+        ],
+        [
+         "0004",
+         0.67
+        ],
+        [
+         "0005",
+         3
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Echo"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     78,
+     93,
+     102
+    ],
+    "fps": 60
+   },
+   "subject": "replay"
+  },
+  {
+   "id": "N14",
+   "key": "step-print",
+   "name": "抽格定影",
+   "family": "速度与时间",
+   "purpose": "用阶梯时间和局部海报化产生逐帧拍摄感。",
+   "kind": "detail",
+   "level": 96,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Posterize Time",
+       [
+        [
+         "0001",
+         9
+        ]
+       ]
+      ],
+      [
+       "ADBE Posterize",
+       [
+        [
+         "0001",
+         8
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         2.3
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Posterize Time",
+    "ADBE Posterize",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     78,
+     93,
+     102
+    ],
+    "fps": 60
+   },
+   "subject": "tunnel"
+  },
+  {
+   "id": "N15",
+   "key": "rail",
+   "name": "平行甩尾",
+   "family": "速度与时间",
+   "purpose": "只沿横向运动拉出短尾，在大字落稳前恢复。",
+   "kind": "detail",
+   "level": 84,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         0,
+         "104u",
+         0
+        ],
+        [
+         "0002",
+         2
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ],
+      [
+       "ADBE Geometry2",
+       [
+        [
+         "0011",
+         1
+        ],
+        [
+         "0003",
+         102,
+         112,
+         100
+        ],
+        [
+         "0007",
+         0
+        ],
+        [
+         "0005",
+         0
+        ],
+        [
+         "0009",
+         0
+        ],
+        [
+         "0010",
+         131
+        ]
+       ]
+      ],
+      [
+       "ADBE Channel Blur",
+       [
+        [
+         "0001",
+         "17u"
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         "39u"
+        ],
+        [
+         "0004",
+         0
+        ],
+        [
+         "0005",
+         1
+        ],
+        [
+         "0006",
+         2
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Gaussian Blur 2",
+    "ADBE Geometry2",
+    "ADBE Channel Blur"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     85,
+     92,
+     100
+    ],
+    "fps": 60
+   },
+   "subject": "speed"
+  },
+  {
+   "id": "N16",
+   "key": "radial-kick",
+   "name": "轴心推近",
+   "family": "速度与时间",
+   "purpose": "沿消失点推近，边缘拖动，中心保持识别。",
+   "kind": "detail",
+   "level": 92,
+   "defaults": {
+    "shape": "outside",
+    "from": [
+     0.49,
+     0.5
+    ],
+    "to": [
+     0.49,
+     0.5
+    ],
+    "radius": [
+     0.081,
+     0.143
+    ],
+    "feather": 0.54,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Radial Blur",
+       [
+        [
+         "0001",
+         0,
+         22,
+         0
+        ],
+        [
+         "0002",
+         "@c"
+        ],
+        [
+         "0003",
+         2
+        ],
+        [
+         "0004",
+         2
+        ]
+       ]
+      ],
+      [
+       "ADBE Geometry2",
+       [
+        [
+         "0011",
+         1
+        ],
+        [
+         "0003",
+         100,
+         109,
+         100
+        ],
+        [
+         "0007",
+         0
+        ],
+        [
+         "0005",
+         0
+        ],
+        [
+         "0009",
+         0
+        ],
+        [
+         "0010",
+         131
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Radial Blur",
+    "ADBE Geometry2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     58,
+     68,
+     79
+    ],
+    "fps": 60
+   },
+   "subject": "tunnel"
+  },
+  {
+   "id": "N17",
+   "key": "afterprint",
+   "name": "多重曝光",
+   "family": "速度与时间",
+   "purpose": "保留同一轮廓的两道移位曝光，适合转身或甩动的布料。",
+   "kind": "light",
+   "level": 85,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.46,
+     0.475
+    ],
+    "to": [
+     0.46,
+     0.475
+    ],
+    "radius": [
+     0.39,
+     0.43
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "#000000"
+        ],
+        [
+         "0002",
+         "#40FACC"
+        ],
+        [
+         "0003",
+         83
+        ]
+       ]
+      ]
+     ],
+     "alpha": 54,
+     "blend": "normal",
+     "label": "",
+     "offset": [
+      -3,
+      0,
+      -96,
+      23,
+      0,
+      0
+     ],
+     "scale": [
+      100,
+      103,
+      100
+     ]
+    },
+    {
+     "chain": [
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "#000000"
+        ],
+        [
+         "0002",
+         "#FF5E82"
+        ],
+        [
+         "0003",
+         86
+        ]
+       ]
+      ]
+     ],
+     "alpha": 68,
+     "blend": "normal",
+     "label": "",
+     "offset": [
+      2,
+      0,
+      66,
+      -20,
+      0,
+      0
+     ],
+     "scale": [
+      100,
+      111,
+      100
+     ]
+    }
+   ],
+   "plugins": [
+    "ADBE Tint"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     1,
+     15,
+     33
+    ],
+    "fps": 60
+   },
+   "subject": "tape"
+  },
+  {
+   "id": "N18",
+   "key": "gyro",
+   "name": "短旋回正",
+   "family": "速度与时间",
+   "purpose": "画面从轻微倾斜回弹，旋转残影随峰值消散。",
+   "kind": "detail",
+   "level": 78,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Geometry2",
+       [
+        [
+         "0011",
+         1
+        ],
+        [
+         "0003",
+         100,
+         119,
+         100
+        ],
+        [
+         "0007",
+         0,
+         -7.2,
+         0
+        ],
+        [
+         "0005",
+         0
+        ],
+        [
+         "0009",
+         0
+        ],
+        [
+         "0010",
+         131
+        ]
+       ]
+      ],
+      [
+       "ADBE Radial Blur",
+       [
+        [
+         "0001",
+         0,
+         9,
+         0
+        ],
+        [
+         "0002",
+         "@c"
+        ],
+        [
+         "0003",
+         1
+        ],
+        [
+         "0004",
+         2
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Geometry2",
+    "ADBE Radial Blur"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     58,
+     68,
+     79
+    ],
+    "fps": 60
+   },
+   "subject": "frames"
+  },
+  {
+   "id": "N19",
+   "key": "focus",
+   "name": "焦点转移",
+   "family": "镜头与空间",
+   "purpose": "清晰区从目光移向侧边，焦外保持自然。",
+   "kind": "detail",
+   "level": 99,
+   "defaults": {
+    "shape": "outside",
+    "from": [
+     0.28,
+     0.55
+    ],
+    "to": [
+     0.686,
+     0.477
+    ],
+    "radius": [
+     0.194,
+     0.243
+    ],
+    "feather": 0.43,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Camera Lens Blur",
+       [
+        [
+         "0001",
+         0.1,
+         "16u",
+         0.1
+        ],
+        [
+         "0003",
+         6
+        ],
+        [
+         "0004",
+         71
+        ],
+        [
+         "0017",
+         6
+        ],
+        [
+         "0018",
+         0.773
+        ],
+        [
+         "0021",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Camera Lens Blur"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     3,
+     36,
+     67
+    ],
+    "fps": 60
+   },
+   "subject": "visor"
+  },
+  {
+   "id": "N20",
+   "key": "loupe",
+   "name": "透镜看细节",
+   "family": "镜头与空间",
+   "purpose": "让一小片放大区域沿织纹移动。",
+   "kind": "detail",
+   "level": 93,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.309,
+     0.672
+    ],
+    "to": [
+     0.658,
+     0.311
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Magnify",
+       [
+        [
+         "0001",
+         "@a",
+         "@b"
+        ],
+        [
+         "0003",
+         139
+        ],
+        [
+         "0002",
+         ".204h"
+        ],
+        [
+         "0004",
+         "15u"
+        ],
+        [
+         "0012",
+         2
+        ]
+       ]
+      ],
+      [
+       "ADBE Unsharp Mask2",
+       [
+        [
+         "0001",
+         66
+        ],
+        [
+         "0002",
+         "1.7u"
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Magnify",
+    "ADBE Unsharp Mask2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     37,
+     69
+    ],
+    "fps": 60
+   },
+   "subject": "sew"
+  },
+  {
+   "id": "N21",
+   "key": "pull",
+   "name": "广角收束",
+   "family": "镜头与空间",
+   "purpose": "从广角冲程收回，适合建筑和隧道切换。",
+   "kind": "detail",
+   "level": 92,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.48,
+     0.45
+    ],
+    "to": [
+     0.48,
+     0.45
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Optics Compensation",
+       [
+        [
+         "0001",
+         0,
+         68,
+         0
+        ],
+        [
+         "0002",
+         1
+        ],
+        [
+         "0004",
+         "@c"
+        ]
+       ]
+      ],
+      [
+       "ADBE Geometry2",
+       [
+        [
+         "0011",
+         1
+        ],
+        [
+         "0003",
+         100,
+         111,
+         100
+        ],
+        [
+         "0007",
+         0
+        ],
+        [
+         "0005",
+         0
+        ],
+        [
+         "0009",
+         0
+        ],
+        [
+         "0010",
+         131
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Optics Compensation",
+    "ADBE Geometry2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     58,
+     68,
+     79
+    ],
+    "fps": 60
+   },
+   "subject": "sky"
+  },
+  {
+   "id": "N22",
+   "key": "mirror-axis",
+   "name": "镜面对开",
+   "family": "镜头与空间",
+   "purpose": "让反射轴从一侧划到中心再离场，适合对称素材。",
+   "kind": "detail",
+   "level": 89,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.22,
+     0.48
+    ],
+    "to": [
+     0.897,
+     0.49
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "ADFFDD",
+    "ink": "180D43"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Mirror",
+       [
+        [
+         "0001",
+         [
+          0,
+          0
+         ],
+         "@c",
+         "@b"
+        ],
+        [
+         "0002",
+         4
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         36
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Mirror",
+    "ADBE Tint"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     16,
+     37,
+     57
+    ],
+    "fps": 60
+   },
+   "subject": "sky"
+  },
+  {
+   "id": "N23",
+   "key": "tile-shift",
+   "name": "双轨错排",
+   "family": "镜头与空间",
+   "purpose": "两列连续影像沿接缝错位，最后回到单幅。",
+   "kind": "detail",
+   "level": 98,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.25,
+     0.47
+    ],
+    "to": [
+     0.773,
+     0.55
+    ],
+    "radius": [
+     0.221,
+     0.502
+    ],
+    "tilt": 11,
+    "feather": 0.044,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Tile",
+       [
+        [
+         "0001",
+         "@a",
+         "@b"
+        ],
+        [
+         "0002",
+         50
+        ],
+        [
+         "0003",
+         50
+        ],
+        [
+         "0004",
+         165
+        ],
+        [
+         "0005",
+         160
+        ],
+        [
+         "0006",
+         0
+        ],
+        [
+         "0007",
+         0,
+         155
+        ],
+        [
+         "0008",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Tile"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     16,
+     37,
+     57
+    ],
+    "fps": 60
+   },
+   "subject": "frames"
+  },
+  {
+   "id": "N24",
+   "key": "curtain",
+   "name": "扭带回卷",
+   "family": "镜头与空间",
+   "purpose": "在带状画面里局部卷起褶皱，避开人物和定版。",
+   "kind": "detail",
+   "level": 91,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.5,
+     0.505
+    ],
+    "to": [
+     0.5,
+     0.505
+    ],
+    "radius": [
+     0.316,
+     0.52
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Twirl",
+       [
+        [
+         "0001",
+         0,
+         -88,
+         0
+        ],
+        [
+         "0002",
+         38
+        ],
+        [
+         "0003",
+         "@c"
+        ]
+       ]
+      ],
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "2u"
+        ],
+        [
+         "0002",
+         1
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Twirl",
+    "ADBE Gaussian Blur 2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     36,
+     50,
+     63
+    ],
+    "fps": 60
+   },
+   "subject": "tunnel"
+  },
+  {
+   "id": "N25",
+   "key": "silver",
+   "name": "黑白银盐",
+   "family": "色彩与质感",
+   "purpose": "保住脸部层次，用黑白通道与少量颗粒塑造银盐感。",
+   "kind": "detail",
+   "level": 98,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Black&White",
+       [
+        [
+         "0001",
+         68
+        ],
+        [
+         "0002",
+         74
+        ],
+        [
+         "0004",
+         8
+        ],
+        [
+         "0005",
+         -11
+        ]
+       ]
+      ],
+      [
+       "ADBE Exposure2",
+       [
+        [
+         "0003",
+         0.471
+        ],
+        [
+         "0005",
+         1.08
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         4.31
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Black&White",
+    "ADBE Exposure2",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     2,
+     37,
+     73
+    ],
+    "fps": 60
+   },
+   "subject": "close"
+  },
+  {
+   "id": "N26",
+   "key": "dusk",
+   "name": "暮色洗印",
+   "family": "色彩与质感",
+   "purpose": "以冷影、珊瑚中间调与暖白高光建立景色过渡。",
+   "kind": "detail",
+   "level": 95,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FFF4D2",
+    "ink": "081337"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Tritone",
+       [
+        [
+         "0001",
+         "@tint"
+        ],
+        [
+         "0002",
+         "#AA4141"
+        ],
+        [
+         "0003",
+         "@ink"
+        ],
+        [
+         "0004",
+         0
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         1.85
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Tritone",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     2,
+     37,
+     73
+    ],
+    "fps": 60
+   },
+   "subject": "lunar"
+  },
+  {
+   "id": "N27",
+   "key": "stock",
+   "name": "微粒柔片",
+   "family": "色彩与质感",
+   "purpose": "细颗粒跟随画格变化，柔和高频纹理。",
+   "kind": "detail",
+   "level": 79,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "1.6u"
+        ],
+        [
+         "0002",
+         1
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise HLS Auto2",
+       [
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         5.9
+        ],
+        [
+         "0004",
+         0
+        ],
+        [
+         "0005",
+         1.7
+        ],
+        [
+         "0006",
+         19
+        ]
+       ]
+      ],
+      [
+       "ADBE Exposure2",
+       [
+        [
+         "0003",
+         0.224
+        ],
+        [
+         "0005",
+         1.132
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Gaussian Blur 2",
+    "ADBE Noise HLS Auto2",
+    "ADBE Exposure2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     2,
+     37,
+     73
+    ],
+    "fps": 60
+   },
+   "subject": "gaze"
+  },
+  {
+   "id": "N28",
+   "key": "isolate",
+   "name": "留一抹色",
+   "family": "色彩与质感",
+   "purpose": "让选定的紫色保持鲜活，其余逐渐褪色。",
+   "kind": "detail",
+   "level": 99,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "to": [
+     0.5,
+     0.5
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "642CFF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Leave Color",
+       [
+        [
+         "0001",
+         100
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         21
+        ],
+        [
+         "0004",
+         16
+        ],
+        [
+         "0005",
+         2
+        ]
+       ]
+      ],
+      [
+       "ADBE Vibrance",
+       [
+        [
+         "0001",
+         28
+        ],
+        [
+         "0002",
+         10
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Leave Color",
+    "ADBE Vibrance"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     2,
+     37,
+     73
+    ],
+    "fps": 60
+   },
+   "subject": "wave"
+  },
+  {
+   "id": "N29",
+   "key": "edge-light",
+   "name": "底片漏光",
+   "family": "色彩与质感",
+   "purpose": "低对比暖色渐变沿侧边掠入，保留暗部细节。",
+   "kind": "light",
+   "level": 52,
+   "defaults": {
+    "shape": "frame",
+    "from": [
+     0.027,
+     0.712
+    ],
+    "to": [
+     0.258,
+     0.176
+    ],
+    "radius": [
+     0.243,
+     0.441
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FF6C31",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Ramp",
+       [
+        [
+         "0001",
+         "@a",
+         "@b"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         "@focus"
+        ],
+        [
+         "0004",
+         "#000001"
+        ],
+        [
+         "0005",
+         2
+        ],
+        [
+         "0006",
+         32
+        ],
+        [
+         "0007",
+         0
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         2.05
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": "",
+     "solid": true
+    }
+   ],
+   "plugins": [
+    "ADBE Ramp",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     4,
+     21,
+     53
+    ],
+    "fps": 60
+   },
+   "subject": "lunar"
+  },
+  {
+   "id": "N30",
+   "key": "phase",
+   "name": "反相色块",
+   "family": "色彩与质感",
+   "purpose": "一条负片窄带切换重心，避免覆盖长句。",
+   "kind": "detail",
+   "level": 99,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.073,
+     0.423
+    ],
+    "to": [
+     0.926,
+     0.482
+    ],
+    "radius": [
+     0.099,
+     0.714
+    ],
+    "tilt": 21,
+    "feather": 0.049,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "FFFDDA",
+    "ink": "0D1527"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Invert",
+       []
+      ],
+      [
+       "ADBE Tritone",
+       [
+        [
+         "0001",
+         "@tint"
+        ],
+        [
+         "0002",
+         "#D95526"
+        ],
+        [
+         "0003",
+         "@ink"
+        ],
+        [
+         "0004",
+         19
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Invert",
+    "ADBE Tritone"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     8,
+     37,
+     69
+    ],
+    "fps": 60
+   },
+   "subject": "count"
+  },
+  {
+   "id": "N31",
+   "key": "mosaic",
+   "name": "像素入位",
+   "family": "干扰与转场",
+   "purpose": "从大颗粒逐渐聚成清晰画面，剪点前完成。",
+   "kind": "detail",
+   "level": 93,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.698,
+     0.377
+    ],
+    "to": [
+     0.698,
+     0.377
+    ],
+    "radius": [
+     0.254,
+     0.244
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Mosaic",
+       [
+        [
+         "0001",
+         176,
+         76,
+         544
+        ],
+        [
+         "0002",
+         99,
+         43,
+         306
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ],
+      [
+       "ADBE Posterize",
+       [
+        [
+         "0001",
+         9
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Mosaic",
+    "ADBE Posterize"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     4,
+     13,
+     31
+    ],
+    "fps": 60
+   },
+   "subject": "patch"
+  },
+  {
+   "id": "N32",
+   "key": "shiver",
+   "name": "断层剪切",
+   "family": "干扰与转场",
+   "purpose": "几条斜向的横片短促错位，字的主体留在原处。",
+   "kind": "detail",
+   "level": 98,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.46,
+     0.594
+    ],
+    "to": [
+     0.587,
+     0.387
+    ],
+    "radius": [
+     0.443,
+     0.116
+    ],
+    "tilt": -3,
+    "feather": 0.04,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "A4FFEB",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Offset",
+       [
+        [
+         "0001",
+         "@focus",
+         "@b",
+         "@focus"
+        ]
+       ]
+      ],
+      [
+       "ADBE Venetian Blinds",
+       [
+        [
+         "0001",
+         42
+        ],
+        [
+         "0002",
+         87
+        ],
+        [
+         "0003",
+         "47u"
+        ],
+        [
+         "0004",
+         "1u"
+        ]
+       ]
+      ],
+      [
+       "ADBE Tint",
+       [
+        [
+         "0001",
+         "@ink"
+        ],
+        [
+         "0002",
+         "@tint"
+        ],
+        [
+         "0003",
+         46
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Offset",
+    "ADBE Venetian Blinds",
+    "ADBE Tint"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     19,
+     31,
+     43
+    ],
+    "fps": 60
+   },
+   "subject": "word"
+  },
+  {
+   "id": "N33",
+   "key": "edge-drift",
+   "name": "色边漂移",
+   "family": "干扰与转场",
+   "purpose": "不同颜色通道在高速边缘各自扩散，最后复合。",
+   "kind": "detail",
+   "level": 93,
+   "defaults": {
+    "shape": "oval",
+    "from": [
+     0.33,
+     0.451
+    ],
+    "to": [
+     0.674,
+     0.544
+    ],
+    "radius": [
+     0.271,
+     0.392
+    ],
+    "feather": 0.46,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Channel Blur",
+       [
+        [
+         "0001",
+         "1u",
+         "67u",
+         0
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         "3u",
+         "38u",
+         0
+        ],
+        [
+         "0004",
+         0
+        ],
+        [
+         "0005",
+         1
+        ],
+        [
+         "0006",
+         2
+        ]
+       ]
+      ],
+      [
+       "ADBE Vibrance",
+       [
+        [
+         "0001",
+         51
+        ],
+        [
+         "0002",
+         22
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Channel Blur",
+    "ADBE Vibrance"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     37,
+     55,
+     72
+    ],
+    "fps": 60
+   },
+   "subject": "tape"
+  },
+  {
+   "id": "N34",
+   "key": "tape-dent",
+   "name": "磁带褶皱",
+   "family": "干扰与转场",
+   "purpose": "横向信号带从下向上滚过，局部拉伸并带有噪声。",
+   "kind": "detail",
+   "level": 90,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.5,
+     0.836
+    ],
+    "to": [
+     0.5,
+     0.223
+    ],
+    "radius": [
+     0.51,
+     0.085
+    ],
+    "tilt": 0,
+    "feather": 0.43,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Wave Warp",
+       [
+        [
+         "0001",
+         2
+        ],
+        [
+         "0002",
+         0,
+         "33u",
+         0
+        ],
+        [
+         "0003",
+         "78u"
+        ],
+        [
+         "0004",
+         7
+        ],
+        [
+         "0005",
+         2
+        ],
+        [
+         "0007",
+         18,
+         103
+        ]
+       ]
+      ],
+      [
+       "ADBE Noise2",
+       [
+        [
+         "0001",
+         7.23
+        ],
+        [
+         "0002",
+         0
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Wave Warp",
+    "ADBE Noise2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     19,
+     31,
+     43
+    ],
+    "fps": 60
+   },
+   "subject": "sky"
+  },
+  {
+   "id": "N35",
+   "key": "pepper",
+   "name": "砂砾溶散",
+   "family": "干扰与转场",
+   "purpose": "从实体边缘打出细小的砂砾，适合短促退场。",
+   "kind": "detail",
+   "level": 94,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.23,
+     0.493
+    ],
+    "to": [
+     0.785,
+     0.508
+    ],
+    "radius": [
+     0.15,
+     0.367
+    ],
+    "tilt": -12,
+    "feather": 0.32,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Scatter",
+       [
+        [
+         "0001",
+         "1u",
+         "62u",
+         "1u"
+        ],
+        [
+         "0002",
+         2
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ],
+      [
+       "ADBE Block Dissolve",
+       [
+        [
+         "0001",
+         31
+        ],
+        [
+         "0002",
+         "8u"
+        ],
+        [
+         "0003",
+         "5u"
+        ],
+        [
+         "0004",
+         0
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Scatter",
+    "ADBE Block Dissolve"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     7,
+     25,
+     47
+    ],
+    "fps": 60
+   },
+   "subject": "replay"
+  },
+  {
+   "id": "N36",
+   "key": "liquid",
+   "name": "水纹换场",
+   "family": "干扰与转场",
+   "purpose": "用局部低频扭曲顺过镜头的运动方向。",
+   "kind": "detail",
+   "level": 86,
+   "defaults": {
+    "shape": "band",
+    "from": [
+     0.251,
+     0.568
+    ],
+    "to": [
+     0.752,
+     0.46
+    ],
+    "radius": [
+     0.226,
+     0.496
+    ],
+    "tilt": 34,
+    "feather": 0.41,
+    "strength": 1.0,
+    "angle": 0,
+    "tint": "DAE8FF",
+    "ink": "120D29"
+   },
+   "layers": [
+    {
+     "chain": [
+      [
+       "ADBE Turbulent Displace",
+       [
+        [
+         "0002",
+         0,
+         "43u",
+         0
+        ],
+        [
+         "0003",
+         "137u"
+        ],
+        [
+         "0005",
+         1.57
+        ],
+        [
+         "0006",
+         0,
+         104
+        ]
+       ]
+      ],
+      [
+       "ADBE Gaussian Blur 2",
+       [
+        [
+         "0001",
+         "1.8u"
+        ],
+        [
+         "0002",
+         1
+        ],
+        [
+         "0003",
+         1
+        ]
+       ]
+      ]
+     ],
+     "alpha": 100,
+     "blend": "normal",
+     "label": ""
+    }
+   ],
+   "plugins": [
+    "ADBE Turbulent Displace",
+    "ADBE Gaussian Blur 2"
+   ],
+   "fallback": "",
+   "alt": "",
+   "sample": {
+    "src": "original",
+    "frames": [
+     21,
+     38,
+     56
+    ],
+    "fps": 60
+   },
+   "subject": "wave"
+  }
+ ],
+ "compatibility": []
+}

@@ -1,0 +1,31 @@
+/* The unified preview uses the same original glass theme as the editor and library. */
+html[data-suite-page=creator],html:root:not([data-suite-page]){
+ --ly0:var(--glass-bg,#101620);--ly1:var(--glass-solid,#212b39);
+ --ly2:var(--glass-soft,#273449);--ly3:var(--glass-pane,#263041db);--ly4:var(--glass-edge,#52607683);
+ --lyInk:var(--glass-ink,#e9eff9);--lyText:var(--glass-ink,#e9eff9);--lySub:var(--glass-muted,#abb9cd);--lySoft:var(--glass-muted,#abb9cd);
+ --lyRule:var(--glass-rim,#bdd9ff37);--lyEdge:var(--glass-edge,#52607683);--lyGold:var(--glass-accent,#b0c7ff);--lyHot:#486cad;--lyLabel:#fff;
+ --lyTint:color-mix(in srgb,var(--glass-accent,#b0c7ff) 13%,transparent);--lyS:8px;--lyM:14px;
+ --lyFont:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;--lyBold:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;--lyNum:Consolas,monospace
+}
+#workspace .cx-desk :is(#fdDrop,#benchmarkField .benchmark-drop,#bodyBenchmark>summary){
+ color:var(--lyText)!important;background:color-mix(in srgb,var(--ly0) 85%,var(--ly1))!important;border-color:var(--lyEdge)!important
+}
+html:root #workspace .cx-desk #fdDrop span,html:root #workspace .cx-desk #fdDrop small{color:var(--lySub)!important}
+html:root #workspace .cx-desk #fdDrop strong{color:var(--lyInk)!important}
+#workspace .cx-desk #fdDrop:is(:hover,:focus-visible,.over),
+#workspace .cx-desk .body-voice-pick .benchmark-drop:hover{background:var(--lyTint)!important;border-color:var(--lyGold)!important}
+html:root #workspace .cx-desk .mode-choice{background:var(--ly2)}
+html:root #workspace .cx-desk #cxApplied{overflow-wrap:anywhere}
+html:root #workspace .cx-desk .send-split .send-main:not(:disabled){background:#4266a5!important;color:white!important}
+html:root #workspace .cx-desk .send-split .send-main:not(:disabled) *{color:inherit}
+html:root #workspace .cx-desk .mode-choice button[aria-pressed=true]{background:var(--lyTint)!important;color:var(--lyGold)!important}
+html:root #workspace .cx-desk .cx-sources button{color:var(--lyText)!important}
+html:root #workspace .cx-desk .cx-sources button:hover{color:var(--lyGold)!important}
+html:root #workspace .cx-desk .preset-bar :is(select,button),html:root #workspace .cx-hero :is(.head-actions button, .mode-choice button){
+ color:var(--lyText)!important;border-color:var(--lyEdge)!important
+}
+html:root #workspace .cx-desk .preset-bar :is(select,button):disabled{color:var(--lySub)!important}
+@media(prefers-reduced-motion:reduce){#workspace .cx-desk *{transition:none!important}}
+
+/* Keep the switching indicator in its own control during a responsive layout change. */
+#workspace .cx-hero .mode-choice{overflow:clip}

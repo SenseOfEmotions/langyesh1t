@@ -1,0 +1,26 @@
+.creator-tuning{min-width:0;max-width:100%;--ct-rule:var(--lyRule,var(--line,#8998b544));--ct-text:var(--lyText,var(--text));--ct-accent:var(--lyGold,var(--accent,#749cf7))}
+.creator-tuning .ct-list{order:5;flex:1 1 100%;min-width:0;display:grid;gap:8px;width:100%;margin:0}
+.creator-tuning:not(.expanded) .ct-list,.creator-tuning .ct-note:empty{display:none}
+.creator-tuning .ct-provider{min-width:0;display:grid;gap:7px;padding:10px 0;border-block:1px solid var(--ct-rule)}
+.creator-tuning .ct-line,.creator-tuning .ct-level{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--ct-text);margin:0;font-size:13px}
+.creator-tuning .ct-line span{margin-right:auto}
+#workspace .creator-tuning .ct-line button{min-height:25px;line-height:1.5;font-size:12px;letter-spacing:normal;padding:1px 4px;border:0;cursor:pointer;background:transparent!important;box-shadow:none!important;color:var(--ct-accent)!important}
+#workspace .creator-tuning .ct-line button:hover{text-decoration:underline}
+#workspace .creator-tuning select{display:block;min-width:0;max-width:100%;padding:7px 9px;box-sizing:border-box;line-height:1.4;font-size:13px;cursor:pointer}
+#workspace .creator-tuning .ct-model{width:100%}
+#workspace .creator-tuning .ct-effort{flex:1;margin-left:auto}
+#workspace .creator-tuning output{flex:1;min-width:84px;max-width:100%;overflow-wrap:anywhere;cursor:pointer}
+#workspace .creator-tuning .ct-note{line-height:1.6;font-size:12px;overflow-wrap:anywhere;color:var(--lySub,var(--soft))}
+#workspace .ct-ae{border:0;display:flex;align-items:center;gap:6px 10px;padding:0;margin:0;flex-wrap:wrap;position:relative;color:var(--ap-ink);font-size:13px}
+#workspace .ct-ae legend{display:flex;float:right;order:2;align-items:center;margin:0;padding:0}
+#workspace .ct-ae legend button{font-size:13px;color:var(--ap-ink);padding:4px 9px}
+#workspace .ct-ae output{flex:0 1 auto;font-weight:600}
+#workspace .ct-ae .ct-list{position:absolute;top:calc(100% + 8px);left:0;width:min(332px,85vw);padding:4px 14px;border:1px solid var(--ap-line);border-radius:12px;background:var(--ap-panel);box-shadow:0 12px 38px #070e1938;z-index:18}
+#workspace .ct-ae .ct-provider{border:0}
+#workspace .ct-ae .ct-line button{color:var(--ap-ink)!important}
+#workspace .ap-head:has(.ct-ae.expanded){position:relative;z-index:20}
+@media(max-width:740px){
+ #workspace .ap-head:has(.ct-ae){gap:9px 14px}
+ #workspace .ap-head .ct-ae{order:4;flex-basis:100%}
+}
+#workspace .creator-tuning button:focus-visible,#workspace .creator-tuning select:focus-visible{outline:2px solid var(--ct-accent);outline-offset:2px}

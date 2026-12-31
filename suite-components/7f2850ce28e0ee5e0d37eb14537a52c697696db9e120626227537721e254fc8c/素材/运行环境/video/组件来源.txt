@@ -1,0 +1,12 @@
+yt-dlp 2026.12.12
+来源 https://pypi.org/project/yt-dlp/2026.12.12/
+项目及源码 https://github.com/yt-dlp/yt-dlp/tree/2026.12.12
+原始 wheel 已随包提供，许可证在 wheel 内的 dist-info/licenses 目录中。
+
+FFmpeg 9.0.2 essentials Windows x64
+本程序将未修改的 FFmpeg 作为独立命令行进程用于本地封装和转码。
+发行构建 https://github.com/GyanD/codexffmpeg/releases/tag/9.0.2
+构建说明及依赖 https://www.gyan.dev/ffmpeg/builds/
+对应 FFmpeg 源码 https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+许可证见 FFmpeg-GPLv3.txt。二进制来自 imageio-ffmpeg 0.8.2 官方 Windows wheel。
+https://pypi.org/project/imageio-ffmpeg/0.8.2/ 。imageio-ffmpeg 的 BSD 许可证见 LICENSE。

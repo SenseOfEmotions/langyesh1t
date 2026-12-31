@@ -1,0 +1,5 @@
+FFmpeg WebAssembly runtime: @ffmpeg/core 0.12.10, single thread, GPL-2.0-or-later.
+The original ffmpeg-core.wasm is split into six consecutive byte segments, reconstructed unchanged at load time. core.js is the unmodified loader.
+Upstream source, build scripts and third-party codec dependencies: https://github.com/ffmpegwasm/ffmpeg.wasm
+Package distribution: https://registry.npmjs.org/@ffmpeg/core/-/core-0.12.10.tgz
+License text: GPL-2.0.txt.

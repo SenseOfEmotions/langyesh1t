@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "游戏素材库 · 网页取材助手",
+  "version": "1.0.0",
+  "description": "从当前标签页选择正在播放的媒体，发送到本机素材库或下载。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_title": "网页取材助手",
+    "default_popup": "popup.html"
+  }
+}

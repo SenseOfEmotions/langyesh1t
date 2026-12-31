@@ -1,0 +1,33 @@
+.me-card .me-line,.me-dialog .me-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.me-card .me-muted,.me-dialog .me-muted{color:var(--soft,#abb5c4);font-size:12px;line-height:1.65}
+.me-card h2,.me-dialog h2{font-size:17px;font-weight:650;margin:0}
+.me-card>.me-muted{margin:6px 0 12px}
+.me-list{max-height:min(455px,52vh);overflow:auto;scrollbar-gutter:stable}
+.me-item{display:flex;align-items:center;gap:15px;border-top:1px solid var(--line,#343943);padding:14px 3px 14px 0}
+.me-card button.me-still{width:132px;flex:0 0 132px;display:block;padding:0!important;position:relative;overflow:hidden;border-radius:7px;cursor:zoom-in}
+.me-still img{width:100%;aspect-ratio:16 / 9;object-fit:cover;object-position:left center;display:block}
+.me-still::after{content:'放大';position:absolute;bottom:3px;right:3px;background:#050B14BA;color:#fff;font-size:11px;line-height:1.35;padding:2px 5px;border-radius:4px}
+.me-dialog.me-preview{width:min(1320px,94vw);padding:17px;box-sizing:border-box}
+.me-preview img{display:block;margin:14px auto;max-width:100%;max-height:65vh;object-fit:contain;border-radius:7px}
+.me-preview p{font-size:14px;line-height:1.75;margin:4px 0}
+.me-dialog .me-editor button.me-save{color:#231608!important;background:#ffbf68!important;text-shadow:none!important;box-shadow:none!important;border:1px solid #ffcf87!important;min-height:39px;font-weight:700;padding:8px 18px;cursor:pointer}
+.me-dialog .me-editor button.me-save:hover{background:#ffcf8a!important}
+.me-copy{flex:1;min-width:165px;overflow-wrap:anywhere}
+.me-copy p{margin:4px 0;font-size:13px;line-height:1.6}
+.me-card .me-tools{gap:5px;justify-content:flex-end}
+.me-tools button,.me-tools select{font-size:12px;padding:7px 10px;width:auto}
+.me-item[data-preference="keep"] .me-tools select{color:var(--accent,#f5c982)}
+.me-item[data-preference="off"] :is(.me-copy,.me-still){opacity:.66}
+.me-dialog{width:min(570px,94vw);max-height:91dvh;overflow:auto;margin:auto;border:1px solid var(--line,#444854);padding:0;border-radius:16px;background:var(--panel,#171d26);color:var(--text,#ecf2f7)}
+.me-dialog::backdrop{background:rgba(0,0,0,.58)}
+.me-editor{display:grid;gap:16px;padding:22px}
+.me-editor .me-field{display:grid;gap:6px;min-width:0;font-size:13px}
+.me-editor .me-attach{display:flex;align-items:center;gap:7px;font-size:13px}
+.me-editor .me-attach input{width:auto}
+.me-editor :is(select,input,textarea){width:100%;box-sizing:border-box;padding:10px;font-size:14px;line-height:1.5}
+.me-editor .me-picks label{flex:1;min-width:98px}
+.me-editor .me-line .me-muted{flex:1;min-width:145px}
+.me-more summary{cursor:pointer;font-size:13px;color:var(--soft,#abb5c4)}
+.me-more label{margin-top:12px}
+@media(max-width:990px){.me-item{flex-wrap:wrap}.me-item .me-tools{width:100%}.me-card .me-still{width:102px;flex-basis:102px}}
+@media(max-width:520px){.me-dialog .me-editor{padding:16px}.me-card button.me-still{flex-basis:90px;width:90px}.me-item .me-tools{justify-content:flex-start}}

@@ -1,0 +1,34 @@
+.dy-quality{margin:10px 0 15px;padding:14px 16px;border:1px solid #5e9b8d65;border-radius:12px;background:#3f997b0c;color:inherit}
+.dy-quality .dy-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.dy-quality .dy-title{font-size:15px;letter-spacing:.02em}
+.dy-quality .dy-only{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.dy-quality .dy-choice{height:37px;max-width:100%;min-width:0;padding:0 10px;border:1px solid #67847e70;border-radius:7px;font:inherit;font-size:13px;cursor:pointer}
+.dy-quality .dy-details{margin:9px 0 4px;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dy-quality .dy-notice,.dy-quality.dy-unavailable p{margin:9px 0 4px;padding:9px 12px;border-radius:7px;line-height:1.65;font-size:13px;background:#eba33824;border-left:3px solid #d79229;color:inherit}
+.dy-quality .dy-notice[hidden]{display:none!important}
+.dy-quality.dy-low,.dy-quality.dy-unavailable{border-color:#d0974e88}
+#refFiles .dy-actions .resolved-link,#linkResults .dy-actions .resolved-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:0;border:0;background:none}
+.dy-actions .resolved-link>strong{display:none}
+.dy-actions .resolved-link .suite-destinations{display:inline-flex;max-width:100%;flex-wrap:wrap;gap:6px}
+.dy-actions .resolved-link a[download]{white-space:nowrap}
+@media(max-width:680px){.dy-quality{padding:11px}.dy-quality .dy-choice{width:100%}.dy-quality .dy-details{font-size:13px}}
+
+/* The compact search panel has a light background in the standalone library
+   and inherits the editor palette only when mounted in the suite. */
+html[data-suite-page=library] #homeVideo:has(.dy-quality),
+html[data-suite-page=library] .ref-work:has(.dy-quality){
+  background:var(--glass-solid);color:var(--glass-ink);border-color:var(--glass-edge)
+}
+html[data-suite-page=library] #refResult:has(.dy-quality) :is(#refTitle,#refDownload h3,.ref-link){color:var(--glass-ink)}
+html[data-suite-page=library] #refResult:has(.dy-quality) :is(.ref-meta,.ref-source-line,#refPlatform,#refMessage,#refLinkStatus){color:var(--glass-muted)}
+html[data-suite-page=library] .dy-quality{color:var(--glass-ink);background:var(--glass-solid);border-color:var(--glass-edge)}
+html[data-suite-page=library] .dy-quality :is(.dy-details,.dy-title,.dy-only,.dy-choice,.dy-notice){color:var(--glass-ink)}
+html[data-suite-page=library] .dy-quality .dy-choice{background:var(--glass-soft);border-color:var(--glass-edge)}
+html[data-suite-page=library] .dy-quality.dy-low{border-color:#d69a51}
+#refFiles .dy-quality .dy-actions a[download],#linkResults .dy-quality .dy-actions a[download]{
+  background:#207255;color:white;border:1px solid #56b18e82;font-weight:650;border-radius:7px;padding:7px 12px
+}
+.dy-actions .suite-destinations[hidden]{display:none!important}
+
+.dy-quality .dy-transfer{margin:8px 0 0;line-height:1.55;font-size:13px;color:inherit;overflow-wrap:anywhere}
+.dy-quality .dy-actions a[aria-busy=true]{cursor:progress;opacity:.68}

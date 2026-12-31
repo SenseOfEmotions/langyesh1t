@@ -1,0 +1,21 @@
+#caption-properties[hidden] { display:none; }
+#caption-properties { display:grid; gap:8px; padding-block:7px 10px; min-width:0; }
+#caption-properties h3 { margin:0; font-size:13px; }
+#caption-properties textarea { width:100%; min-height:44px; resize:vertical; }
+.caption-settings { display:grid; grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr)); gap:6px; }
+.caption-settings label { display:grid; gap:3px; min-width:0; font-size:11px; color:var(--muted); }
+.caption-settings :is(select,input) { width:100%; min-width:0; padding-inline:5px; color:var(--ink); }
+#caption-remove { justify-self:start; font-size:11px; }
+#subtitle-overlay { display:flex; flex-direction:column-reverse; align-items:center; }
+.preview-caption { display:block; min-width:1ch; max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; pointer-events:auto; cursor:text; outline-offset:1px; }
+.preview-caption:hover,.preview-caption:focus-visible { outline:1px solid #ffffff95; }
+.preview-caption[contenteditable=true] { user-select:text; cursor:text; min-width:2ch; outline:1px solid white; background:#08080826; }
+.preview-caption::selection { background:#365a9e; color:white; -webkit-text-stroke-width:0; }
+.caption-lane>.caption-chip { display:flex; align-items:stretch; min-width:0; padding:0; box-sizing:border-box; border-radius:4px; }
+.caption-chip.selected { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.caption-chip .caption-label { display:block; width:100%; overflow:hidden; min-width:0; white-space:nowrap; text-overflow:ellipsis; text-align:left; padding:0 7px; font:inherit; color:inherit; border:0; border-radius:0; background:transparent; }
+.caption-chip [data-caption-edge] { position:absolute; inset-block:0; width:min(7px,23%); min-width:0; height:100%; padding:0; border:0; border-radius:0; opacity:0; background:var(--ink); cursor:ew-resize; touch-action:none; }
+.caption-chip [data-caption-edge=start] { left:0; }
+.caption-chip [data-caption-edge=end] { right:0; }
+.caption-chip:is(.selected,:hover,:focus-within) [data-caption-edge] { opacity:.55; }
+.caption-chip [data-caption-edge]:focus-visible { opacity:1; }

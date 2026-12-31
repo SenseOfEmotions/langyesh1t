@@ -1,0 +1,22 @@
+.command-refs,.caption-actions,.dialog-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.command-refs{margin:7px 0;color:var(--muted,#b9b7c7);font-size:12px}
+#command-ref-list{display:flex;flex-wrap:wrap;gap:6px}
+.ref-chip{display:inline-flex;align-items:center;border:1px solid #b5a8da40;border-radius:6px;overflow:hidden}
+.ref-chip button{border:0;background:transparent;padding:3px 7px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.command.drop-ready{outline:2px solid #b5a3ed;outline-offset:-3px}
+.edge-lock{display:inline-flex;gap:5px;align-items:center;margin-left:auto;font-size:12px}.edge-lock input{accent-color:#c5afff}
+#key-dialog{width:min(710px,95vw);max-height:88vh;overflow:auto}
+#key-list li>div{display:flex;gap:3px;align-items:center}#key-list button{padding:3px 6px;font:11px Consolas,monospace}#key-list [data-listening]{border-color:#b99cff}
+.dialog-foot{justify-content:space-between;font-size:12px;color:#d4c8ef}
+#captions-dialog{width:min(720px,94vw);max-height:85vh;overflow:auto}
+#caption-status{color:#c9bfdc;font-size:13px;min-height:1.4em}
+.caption-edit{display:grid;grid-template-columns:75px 75px minmax(80px,1fr) auto auto;gap:6px;padding:6px 0;align-items:center}
+.caption-edit input{width:100%;min-width:0}.caption-edit button{padding:4px 7px}
+.caption-lane,.caption-head{height:29px}.caption-head{display:flex;align-items:center;padding-left:7px;font-size:12px;color:#ead9ad}
+.caption-chip{position:absolute;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;top:2px;height:24px;background:#5c4c29;color:#fff1ca;border:1px solid #938059;padding:1px 6px}
+#subtitle-overlay{position:absolute;inset:auto 6% 7.3%;z-index:100000;pointer-events:none;text-align:center;color:white;font-family:'Microsoft YaHei',sans-serif;font-weight:700;line-height:1.15;white-space:pre-line;overflow-wrap:anywhere;paint-order:stroke fill;-webkit-text-stroke:.105em #101010}
+#ref-dialog{width:min(690px,92vw)}#ref-preview :is(img,video){display:block;max-width:100%;max-height:65vh;margin:auto}#ref-preview audio{width:100%}
+.clip-art{overflow:hidden}.clip-art img{position:absolute;top:0;height:100%;object-fit:cover;pointer-events:none}
+#ruler .minor{padding:0;height:5px;bottom:0;border-color:#73698188}
+@media(max-width:650px){.caption-edit{grid-template-columns:60px 60px minmax(60px,1fr) auto auto}.caption-actions,.command-refs{gap:5px}.edge-lock{margin-left:0}}
+

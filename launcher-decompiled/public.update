@@ -1,0 +1,121 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="朗夜帧公开版 · 软件更新" Width="554" Height="425" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="NoResize" Background="Transparent" AllowsTransparency="True"
+        FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#241E36" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#433C56"/><Setter Property="FontSize" Value="14"/>
+   <Setter Property="Background" Value="#BCFFFFFF"/><Setter Property="BorderBrush" Value="#D9D6EA"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="10,0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Shell" BorderThickness="1" CornerRadius="11" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+     <Grid><Border x:Name="Tint" CornerRadius="10" Background="Transparent"/>
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+      <Border x:Name="Focus" BorderThickness="1" Margin="2" CornerRadius="8" BorderBrush="Transparent"/>
+     </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tint" Property="Background" Value="#14825CF5"/><Setter TargetName="Shell" Property="BorderBrush" Value="#9780CE"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tint" Property="Background" Value="#2A291A54"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Focus" Property="BorderBrush" Value="#C2ADF5"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Shell" Property="Opacity" Value=".60"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform">
+  <Grid Width="554" Height="425">
+   <Border Margin="13,9,13,17" CornerRadius="22" Background="White">
+    <Border.Effect><DropShadowEffect BlurRadius="23" ShadowDepth="4" Color="#191433" Opacity=".32"/></Border.Effect>
+   </Border>
+   <Border Margin="13,9,13,17" CornerRadius="22" BorderBrush="#FCFBFF" BorderThickness="1">
+    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".9,1"><GradientStop Color="#FAF9FF"/><GradientStop Color="#EEEAFA" Offset=".47"/><GradientStop Color="#EEF2FF" Offset="1"/></LinearGradientBrush></Border.Background>
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="117"/><RowDefinition Height="150"/><RowDefinition Height="80"/></Grid.RowDefinitions>
+     <Grid Grid.RowSpan="2" IsHitTestVisible="False">
+      <Grid.Clip><RectangleGeometry Rect="0,0,526,167" RadiusX="21" RadiusY="21"/></Grid.Clip>
+      <Ellipse Margin="203,-139,-170,-110"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#A993D9"/><GradientStop Offset=".54" Color="#79B29FEB"/><GradientStop Offset="1" Color="#00BDD2FD"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+      <Ellipse Margin="361,-95,-170,-73"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#84BEDEFC"/><GradientStop Offset="1" Color="#00C2E9FF"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+      <Canvas>
+       <Path Stroke="#A8FFFFFF" StrokeThickness="1.2" Data="M216,161 C306,149 312,76 422,69 S512,55 545,26"/>
+       <Path Stroke="#87FFFFFF" StrokeThickness="9" Data="M203,184 C305,165 324,98 418,91 S517,73 549,57"/>
+       <Path Stroke="#8DFFFFFF" StrokeThickness="1.4" Data="M241,176 C295,174 339,115 415,112 S506,103 550,77"/>
+       <Path Stroke="#66FFFFFF" StrokeThickness="15" Data="M251,197 C341,184 375,130 429,131 S519,115 562,87"/>
+       <Path Fill="#F7FFFFFF" Data="M324,44 L326,52 334,54 326,56 324,64 322,56 314,54 322,52Z M465,109 L466,114 472,115 466,116 465,122 464,116 458,115 464,114Z"/>
+       <Ellipse Canvas.Left="449" Canvas.Top="39" Width="4" Height="4" Fill="#FAF9FF"/>
+       <Image x:Name="Hero" Width="141" Height="141" Canvas.Left="337" Canvas.Top="19" RenderOptions.BitmapScalingMode="HighQuality">
+        <Image.Effect><DropShadowEffect BlurRadius="17" ShadowDepth="6" Color="#473272" Opacity=".28"/></Image.Effect>
+       </Image>
+      </Canvas>
+     </Grid>
+     <Border x:Name="Bar" Background="Transparent" CornerRadius="20,20,0,0">
+      <Grid Margin="21,4,13,0">
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Image x:Name="SmallLogo" Width="23" Height="23" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <TextBlock Text="朗夜帧" FontSize="15" FontWeight="Bold" Margin="7,0,0,0" VerticalAlignment="Center"/>
+        <Border Height="13" Width="1" Background="#CAC5D8" Margin="12,0"/>
+        <TextBlock Text="公开版更新" FontSize="12" Foreground="#655C79" VerticalAlignment="Center"/>
+       </StackPanel>
+       <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Button x:Name="Min" Width="32" Height="30" Background="Transparent" BorderBrush="Transparent" Padding="0" AutomationProperties.Name="最小化"><Path Stroke="#392F56" StrokeThickness="1.3" Data="M0,1 H11"/></Button>
+        <Button x:Name="Exit" Width="32" Height="30" Background="Transparent" BorderBrush="Transparent" Padding="0" AutomationProperties.Name="关闭"><Path Stroke="#392F56" StrokeThickness="1.4" Data="M0,0 L10,10 M10,0 L0,10"/></Button>
+       </StackPanel>
+      </Grid>
+     </Border>
+     <StackPanel Grid.Row="1" Margin="27,8,8,6" VerticalAlignment="Center" HorizontalAlignment="Left">
+      <TextBlock x:Name="Heading" Text="发现新版本" FontSize="29" FontWeight="Bold" Foreground="#251E3C" TextTrimming="CharacterEllipsis" MaxWidth="308"/>
+      <StackPanel Orientation="Horizontal" Margin="1,12,0,0">
+       <TextBlock x:Name="OldVersion" FontSize="15" Foreground="#605670" VerticalAlignment="Center"/>
+       <Path Stroke="#7D6C97" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="12,0" Data="M0,5 H18 L13,0 M18,5 L13,10"/>
+       <Border Background="#E2D9FB" BorderBrush="#69B49BE9" BorderThickness="1" CornerRadius="8" Padding="10,3">
+        <TextBlock x:Name="TopVersion" FontSize="15" FontWeight="Bold" Foreground="#6343A4"/>
+       </Border>
+      </StackPanel>
+     </StackPanel>
+     <Border Grid.Row="2" Margin="16,0" Background="#ECFFFFFF" CornerRadius="16" BorderBrush="White" BorderThickness="1" Padding="17,14,17,12">
+      <Grid>
+       <Grid.RowDefinitions><RowDefinition Height="23"/><RowDefinition Height="*"/><RowDefinition Height="10"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock x:Name="Phase" Text="本次更新" TextTrimming="CharacterEllipsis" FontWeight="Bold" FontSize="15"/>
+        <TextBlock x:Name="Speed" Grid.Column="1" Margin="6,2,12,0" FontSize="12" Foreground="#62597A"/>
+        <TextBlock x:Name="Amount" Grid.Column="2" FontWeight="Bold" Foreground="#6744AC"/>
+       </Grid>
+       <ScrollViewer Grid.Row="1" Margin="0,5,0,7" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <TextBlock x:Name="Description" TextWrapping="Wrap" FontSize="13" LineHeight="20" Foreground="#554D68"/>
+       </ScrollViewer>
+       <Grid Grid.Row="2" x:Name="Track" Height="6" VerticalAlignment="Center">
+        <Border Background="#E9E6F4" CornerRadius="3"/>
+        <Border x:Name="Fill" CornerRadius="3" Width="0" HorizontalAlignment="Left">
+         <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#6845B0"/><GradientStop Offset=".62" Color="#9375EC"/><GradientStop Color="#70AAEB" Offset="1"/></LinearGradientBrush></Border.Background>
+        </Border>
+       </Grid>
+       <Grid Grid.Row="3" Margin="0,6,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock x:Name="Detail" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="#62577D" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+        <TextBlock x:Name="Eta" Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#62577D" FontSize="12"/>
+       </Grid>
+      </Grid>
+     </Border>
+     <Grid Grid.Row="3" Margin="24,0,19,0">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+       <Path Stroke="#73638F" StrokeLineJoin="Round" StrokeThickness="1.35" Data="M8,0 L15,3 L15,8 Q15,13 8,17 Q1,13 1,8 L1,3 Z M4.5,8 L7,10.5 L11.5,6" VerticalAlignment="Center"/>
+       <TextBlock Text="保留工程与设置" Foreground="#594C72" FontSize="12" Margin="7,0,0,0" VerticalAlignment="Center"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+       <Button x:Name="Stop" Height="42" Width="100" Margin="0,0,10,0" Content="稍后提醒" IsCancel="False"/>
+       <Button x:Name="Start" Height="42" Width="178" Content="立即更新并重启" Foreground="White" FontWeight="Bold" BorderBrush="#7555B5">
+        <Button.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,.5"><GradientStop Color="#6742A6"/><GradientStop Color="#845DC8" Offset=".65"/><GradientStop Color="#765AC2" Offset="1"/></LinearGradientBrush></Button.Background>
+       </Button>
+      </StackPanel>
+     </Grid>
+    </Grid>
+   </Border>
+   <StackPanel Visibility="Collapsed">
+    <TextBlock x:Name="Location"/><Button x:Name="Choose"/><Button x:Name="Pick"/>
+    <CheckBox x:Name="Shortcut" IsChecked="False"/><CheckBox x:Name="LaunchAfter" IsChecked="True"/>
+   </StackPanel>
+  </Grid>
+ </Viewbox>
+</Window>

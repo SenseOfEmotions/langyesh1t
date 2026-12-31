@@ -1,0 +1,242 @@
+/* Project template only. Colors and fonts come from the creator theme. */
+html[data-creator-embedded] body:has(.cx-desk) .mast{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px!important;height:48px!important;
+  padding-inline:3%;padding-block:0!important
+}
+html[data-creator-embedded] body:has(.cx-desk) .mast .brand{display:none!important}
+html[data-creator-embedded] body:has(.cx-desk) .mast nav{display:flex;min-width:0;max-width:100%;overflow-x:auto;padding-inline:0}
+html[data-creator-embedded] body:has(.cx-desk) .mast nav button{flex:none}
+html[data-creator-embedded] body:has(.cx-desk) .mast-right{flex:none}
+html[data-creator-embedded] #workspace .cx-desk .setup{top:52px;max-height:calc(100dvh - 62px)}
+html[data-creator-embedded] #workspace .cx-desk .cx-chapter-nav{top:48px}
+@media(max-width:910px){
+ html[data-creator-embedded] body:has(.cx-desk) .mast nav{gap:2px!important}
+ html[data-creator-embedded] body:has(.cx-desk) .mast nav button{padding-inline:9px!important}
+}
+@media(max-width:810px){
+ html[data-creator-embedded] body:has(.cx-desk) .mast-right:has(.machine){display:none}
+}
+@media(max-width:755px){
+ html[data-creator-embedded] #workspace .cx-manual .setup{max-height:none}
+}
+@media(max-width:649px){
+ html[data-creator-embedded] #workspace .cx-auto .setup{max-height:none}
+}
+html[data-suite-page=creator] #workspace:has(.cx-desk){padding-top:0!important;max-width:1600px;row-gap:0}
+#workspace .cx-desk [hidden],#workspace .cx-hero [hidden]{display:none!important}
+html[data-suite-page=creator] #workspace .studio-hero.cx-hero{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:0!important;padding:14px 0!important}
+#workspace .cx-hero :is(.hero-kicker,#studioLead,.mode-choice small){display:none!important}
+#workspace .cx-hero #studioHeading{font:650 clamp(22px,1.75vw,28px)/1.35 var(--lyBold)!important;margin:0;letter-spacing:.02em}
+#workspace .cx-hero .mode-choice{display:flex;max-width:100%;width:auto;align-items:stretch;flex-wrap:nowrap}
+#workspace .cx-hero .mode-choice button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:8px 15px;min-height:34px}
+#workspace .cx-hero .mode-choice b{font-size:14px}
+#workspace .cx-hero .mode-choice button[aria-pressed=true]{color:var(--lyGold)!important}
+#workspace .cx-desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31%,422px);gap:18px;align-items:start;margin-top:0}
+#workspace .cx-desk .leftcol{display:flex;flex-direction:column;align-self:stretch;gap:14px;min-width:0}
+#workspace .cx-desk :is(.leftcol,.setup) > *{max-width:100%;min-width:0;box-sizing:border-box}
+#workspace .cx-desk .leftcol > section{margin:0;width:100%}
+#workspace .cx-desk :is(#fdSource,#videoPresetDesk,#referenceBlock,.setup,#chapterBlock){padding:18px 20px!important;border-radius:var(--lyM)!important}
+#workspace .cx-desk .sectionhead{margin:0 0 12px;flex-wrap:wrap}
+#workspace .cx-desk :is(h2,.sectionhead h2){margin:0}
+#workspace .cx-desk .cx-source-count{color:var(--lySub);font:12px/1.45 var(--lyFont)}
+#workspace .cx-desk .cx-shortcut{display:none}
+#workspace .cx-brief label small{color:var(--lySub);margin-left:4px;font-size:12px;font-weight:400}
+#workspace .cx-desk #fdSource{display:block}
+#workspace .cx-desk #fdDrop{width:100%;margin:0;min-height:clamp(142px,24vh,240px)!important;padding:18px 10px!important;line-height:1.5;text-align:center}
+#workspace .cx-desk #fdMedia:empty{display:none}
+#workspace .cx-desk #fdMedia:not(:empty){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));max-height:320px;overflow:auto;gap:10px;padding:0;margin:0 0 12px}
+#workspace .cx-desk #fdMedia:not(:empty) ~ #fdDrop{min-height:41px!important;padding:7px 12px!important}
+#workspace .cx-desk #fdMedia:not(:empty) ~ #fdDrop:before{display:none}
+#workspace .cx-desk #fdMedia:not(:empty) ~ #fdDrop strong{font-size:13px}
+#workspace .cx-desk .cx-sources{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+#workspace .cx-desk .cx-sources .editor-import{display:contents}
+#workspace .cx-desk #cxSources #suite-library-picker{width:auto!important;flex:0 0 auto;min-width:0}
+#workspace .cx-desk .cx-sources :is(button,#suite-library-picker){display:inline-flex;align-items:center;justify-content:center;margin:0;padding:5px 1px;min-height:29px;border:none!important;background:transparent!important;box-shadow:none!important;color:var(--lyText)!important;font:500 13px/1.5 var(--lyFont);white-space:nowrap}
+#workspace .cx-desk .cx-sources .editor-import button:last-of-type{color:var(--lyGold)!important}
+#workspace .cx-desk .cx-sources button:hover{text-decoration:underline;text-underline-offset:4px}
+#workspace .cx-desk .cx-sources small:empty{display:none}
+#workspace .cx-desk #videoPresetDesk{margin-bottom:0}
+#workspace .cx-desk #videoPresetDesk .preset-header{justify-content:flex-start;gap:9px}
+#workspace .cx-desk .preset-toggle{color:var(--lySub);font-size:12px}
+#workspace .cx-desk #selectedFilms:not(:empty){margin-top:12px}
+#workspace .cx-desk #benchmarkField{display:block;margin:12px 0 8px;padding:0}
+#workspace .cx-desk #benchmarkStatus:empty,#workspace .cx-desk #directorTelemetry,#workspace .cx-desk #studioReadout,#workspace .cx-desk #bodyDirectionHint,
+#workspace .cx-desk #fdState,#workspace .cx-desk .editor-import.manual{display:none}
+#workspace .cx-desk #benchmarkField .benchmark-pick{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin:0;gap:10px}
+#workspace .cx-desk #bodyBenchmark{min-width:0}
+#workspace .cx-desk #bodyBenchmark[open]{grid-column:1/-1}
+#workspace .cx-desk #bodyBenchmark summary{cursor:pointer}
+#workspace .cx-desk .benchmark-pick:has([open]) .benchmark-drop{grid-column:1/-1}
+#workspace .cx-desk #videoPresetDesk .head-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+#workspace .cx-desk #videoPresetDesk .head-actions button{min-height:32px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--ly3)!important;border:1px solid var(--lyRule)!important;color:var(--lyText)!important}
+#workspace .cx-desk .head-actions svg{width:15px;height:15px}
+#workspace .cx-desk .setup{box-sizing:border-box;position:sticky;top:70px;overflow:auto;max-height:calc(100dvh - 82px);scrollbar-width:thin;align-self:start;order:0}
+#workspace .cx-desk .setup #aspectBadge{white-space:nowrap}
+#workspace .cx-desk #cxMatch{width:100%;margin:0 0 8px;font-size:12px;white-space:normal}
+#workspace .cx-desk #cxMatch[aria-pressed=true]{color:var(--lyGold)!important;background:var(--lyTint)!important;border-color:var(--lyGold)!important}
+#workspace .cx-desk .setup .inspector-ic{display:none}
+#workspace .cx-desk .cx-brief{border:0;padding:0;margin:0 0 10px}
+#workspace .cx-desk .cx-brief label{display:block;margin:0 0 6px;color:var(--lyText);font-size:13px}
+#workspace .cx-desk #bodyDirection{box-sizing:border-box;display:block;width:100%;font-size:14px;line-height:1.58;min-height:68px;height:84px;resize:vertical;margin:0}
+#workspace .cx-desk #cxApplied{margin:6px 0 10px;color:var(--lyGold);font:500 12px/1.65 var(--lyFont);overflow-wrap:anywhere}
+#workspace .cx-desk .cx-options,#workspace .cx-desk .preset-prompts,#workspace .cx-desk .inspector-adv,#workspace .cx-desk #fdDesk .fd-more{border:none;border-top:1px solid var(--lyRule);margin:0;padding:0}
+#workspace .cx-desk :is(.cx-options,.preset-prompts,.inspector-adv,.fd-more)>summary{min-height:39px;box-sizing:border-box;display:flex;align-items:center;cursor:pointer;gap:8px;padding:7px 0;list-style:none;color:var(--lyText)!important;font:550 13px/1.5 var(--lyFont)}
+#workspace .cx-desk :is(.cx-options,.preset-prompts,.inspector-adv,.fd-more)>summary::before{content:"";box-sizing:border-box;width:7px;height:7px;flex-shrink:0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px 0 1px;color:var(--lySub);background:none}
+#workspace .cx-desk :is(.cx-options,.preset-prompts,.inspector-adv,.fd-more)[open]>summary::before{transform:rotate(45deg)}
+#workspace .cx-desk :is(.cx-options,.preset-prompts,.inspector-adv,.fd-more)>summary::after{display:none}
+#workspace .cx-desk :is(.cx-options,.preset-prompts,.inspector-adv,.fd-more)>summary:hover{color:var(--lyGold)!important}
+#workspace .cx-desk :is(.cx-options,.preset-prompts,.inspector-adv,.fd-more)>summary small{flex:1;min-width:0;margin-left:auto;text-align:right;font:400 12px/1.5 var(--lyFont);color:var(--lySub);overflow-wrap:anywhere}
+#workspace .cx-desk #cxLength>summary small{color:var(--lyText);font-variant-numeric:tabular-nums}
+#workspace .cx-desk .cx-options>.setup-group{padding:0 0 12px;margin:0;border:0}
+#workspace .cx-desk .cx-options .output-range,.cx-parts .output-range{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+#workspace .cx-desk .output-range label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;margin:0}
+#workspace .cx-desk #studioQuick{margin:0;padding:0 0 13px;border:none}
+#workspace .cx-desk #studioQuick .cta-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:0}
+#workspace .cx-desk #studioQuick .cta-row .send-split{grid-area:2/2;min-width:0}
+#workspace .cx-desk #studioQuick .cta-row .preview-plan-btn{grid-area:2/1;padding:6px 11px;min-height:42px}
+#workspace .cx-desk #studioQuick .original-provider{margin:2px 0 4px;gap:4px;min-width:0}
+#workspace .cx-desk #studioQuick .original-cost{font:12px/1.5 var(--lyFont);color:var(--lySub);margin:0}
+#workspace .cx-desk #studioQuick #latest:empty{display:none}
+#workspace .cx-desk .setup #fdDesk{margin:0}
+#workspace .cx-desk #fdDesk select{min-width:100px;max-width:100%}
+#workspace .cx-desk .inspector-adv .adv-body{padding:0 0 10px}
+#workspace .cx-desk #studioAnimationStandard{display:block;margin:10px 0 0;font-size:12px;line-height:1.65}
+#workspace .cx-desk .cx-effects{padding:0 12px;scroll-margin-top:75px}
+#workspace .cx-desk .cx-effects[open]{padding:0}
+#workspace .cx-desk .cx-effects[open]>summary{padding-left:12px}
+#workspace .cx-desk .cx-effects #feature{margin:0 0 10px}
+#workspace .cx-desk .cx-effects #feature[hidden]{display:none!important}
+#workspace .cx-auto .cx-effects{padding:0}
+#workspace .cx-auto .cx-effects[open]>summary{padding:7px 0}
+#workspace .cx-auto #cxPresets>.preset-bar{margin:6px 0 10px}
+#workspace .cx-auto #cxPresets .original-help{margin:8px 0}
+#workspace .cx-desk #videoPresetDesk:has(.preset-film) .preset-toggle{display:none}
+#workspace .cx-desk .cx-effects button,#workspace .cx-desk .cx-effects input{max-width:100%}
+#workspace .cx-manual .cx-parts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#workspace .cx-manual .cx-parts .output-range{margin:0}
+#workspace .cx-manual #fdSource{padding-block:12px!important}
+#workspace .cx-manual #fdSource .sectionhead{margin-bottom:7px}
+#workspace .cx-manual #fdSource #fdDrop{min-height:70px!important;padding:9px!important}
+#workspace .cx-manual #fdSource #fdDrop:before{display:none}
+#workspace .cx-manual #fdSource #cxSources{margin-top:6px}
+#workspace .cx-manual .leftcol{gap:10px}
+#workspace .cx-manual #chapterBlock{padding-top:12px!important}
+#workspace .cx-manual #chapterBlock .sectionhead{margin-bottom:6px}
+#workspace .cx-manual #chapterBlock{overflow:visible}
+#workspace .cx-manual :is(#chapterBlock,.cx-effects,#videoPresetDesk){scroll-margin-top:155px}
+#workspace .cx-manual .cx-chapter-nav{display:flex;align-items:center;justify-content:space-between;gap:5px;position:sticky;top:63px;z-index:5;background:var(--ly1);padding:8px;border:1px solid var(--lyRule);border-radius:var(--lyM)}
+#workspace .cx-manual .cx-chapter-nav button{white-space:nowrap}
+#workspace .cx-manual .cx-chapter-nav>.textbtn{flex:none;font-size:13px}
+#workspace .cx-manual #scope{display:flex;align-items:stretch;flex-wrap:nowrap;flex:1;overflow:auto;gap:6px;margin:0;min-width:0;padding:0 0 3px}
+#workspace .cx-manual #scope .scope{min-width:94px;flex:1 0 auto;padding:6px 10px}
+#workspace .cx-manual #scope .scope.on{background:var(--lyTint)!important;color:var(--lyGold)!important;border-color:var(--lyGold)!important}
+#workspace .cx-manual .cx-cue{display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--lyText);font:500 13px/1.55 var(--lyFont);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#workspace .cx-manual .cx-original{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:10px 0}
+#workspace .cx-manual .cx-original video{width:100%;height:clamp(160px,33vh,360px);background:#070809;object-fit:contain;margin:0;border-radius:var(--lyS)}
+#workspace .cx-manual .cx-original small{margin-right:auto;color:var(--lySub)}
+#workspace .cx-manual .cx-original button[aria-pressed=true]{color:var(--lyGold)!important;background:var(--lyTint)!important}
+@media(max-width:1020px){
+  #workspace .cx-desk{grid-template-columns:minmax(0,1fr) clamp(288px,38vw,340px);gap:12px}
+  #workspace .cx-desk :is(#fdSource,#videoPresetDesk,#referenceBlock,.setup,#chapterBlock){padding:14px!important}
+  #workspace .cx-desk .cx-sources{gap:2px 10px}
+  #workspace .cx-desk .cx-sources :is(button,#suite-library-picker){font-size:12px}
+  #workspace .cx-hero .hero-controls{flex-direction:row;flex-wrap:nowrap;align-items:center}
+  #workspace .cx-desk #benchmarkField .benchmark-pick{grid-template-columns:1fr;gap:7px}
+  #workspace .cx-manual .chapter-actions{display:flex;flex-wrap:wrap;gap:8px}
+  #workspace .cx-manual .chapter-options{min-width:0}
+}
+@media(max-width:755px){
+  #workspace .cx-desk{display:flex;flex-direction:column;align-items:stretch}
+  #workspace .cx-desk>.leftcol{display:contents}
+  #workspace .cx-desk .setup{position:static;order:2;max-height:none;overflow:visible;width:100%}
+  #workspace .cx-desk #fdSource{order:0}
+  #workspace .cx-desk #videoPresetDesk{order:1}
+  #workspace .cx-desk :is(.cx-effects,#chapterBlock,.cx-parts){order:3}
+  #workspace .cx-manual .cx-chapter-nav{order:1;top:58px}
+  #workspace .cx-manual .cx-chapter-nav .cx-shortcut{display:inline-flex;margin-left:auto}
+  #workspace .cx-manual .setup{scroll-margin-top:180px}
+  #workspace .cx-manual :is(.cx-parts,#chapterBlock){order:1}
+  #workspace .cx-manual #videoPresetDesk{order:3}
+  html[data-suite-page=creator] #workspace .studio-hero.cx-hero{padding:10px 0!important}
+  #workspace .cx-hero .mode-choice button{padding:7px 10px}
+  #workspace .cx-desk #fdSource #fdDrop{min-height:104px!important;padding:12px!important}
+  #workspace .cx-desk #fdSource #fdDrop:before{display:none}
+  #workspace .cx-manual #fdSource #fdDrop{min-height:58px!important;padding:7px!important}
+  #workspace .cx-manual #fdSource #fdDrop span{display:none}
+  #workspace .cx-desk #benchmarkField .benchmark-pick{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  #workspace .cx-desk .cx-brief textarea#bodyDirection{height:62px;min-height:62px}
+  #workspace .cx-desk #fdSource .sectionhead{margin-bottom:7px}
+  #workspace .cx-desk .setup #studioQuick .cta-row{gap:6px}
+}
+/* A single clip stays horizontal so the editor does not have to scroll past a mostly empty row. */
+#workspace .cx-desk #fdSource:has(.original-film:only-child){display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+#workspace .cx-desk #fdSource :is(.sectionhead,#cxSources,#fdUpload){grid-column:1/-1}
+#workspace .cx-desk #fdSource:has(.original-film:only-child) #fdMedia{grid-template-columns:minmax(0,1fr);margin:0}
+#workspace .cx-desk :is(#fdMedia .original-film:only-child>button:first-child,#selectedFilms .preset-film:only-child .play-preset){
+  display:grid;grid-template-columns:clamp(84px,10vw,136px) minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;
+  width:100%;text-align:left;gap:2px 12px;padding:5px 36px 5px 5px;min-height:0;background:var(--ly2);border:1px solid var(--lyRule);border-radius:8px
+}
+#workspace .cx-desk :is(#fdMedia .original-film:only-child,#selectedFilms .preset-film:only-child) :is(img,.fd-wave){
+  grid-area:1/1/3/2;align-self:center;margin:0;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px
+}
+#workspace .cx-desk :is(#fdMedia .original-film:only-child>button:first-child,#selectedFilms .preset-film:only-child .play-preset)>:nth-child(2){
+  align-self:end;min-width:0;margin:0;padding:0;line-height:1.45;color:var(--lyInk);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+#workspace .cx-desk :is(#fdMedia .original-film:only-child,#selectedFilms .preset-film:only-child) small{align-self:start;padding:0;margin:0;color:var(--lySub)}
+#workspace .cx-desk :is(#fdMedia .original-film:only-child,#selectedFilms .preset-film:only-child) :is(.remove-film,.remove-preset){right:7px;top:calc(50% - 13px);background:var(--ly3)!important;color:var(--lyText)!important}
+#workspace .cx-desk #selectedFilms:has(.preset-film:only-child){grid-template-columns:minmax(0,1fr)}
+#workspace .cx-desk #fdSource:has(.original-film:only-child) #fdDrop{min-height:100%!important}
+@media(min-width:650px) and (max-width:755px){
+  #workspace .cx-desk.cx-auto{display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:start}
+  #workspace .cx-desk.cx-auto>.leftcol{display:flex;align-self:start}
+  #workspace .cx-auto .setup{position:sticky;top:58px;max-height:calc(100dvh - 64px);overflow:auto;order:0}
+  #workspace .cx-auto #benchmarkField .benchmark-pick{grid-template-columns:1fr}
+}
+@media(max-width:920px){
+  #workspace .cx-desk #fdSource:has(.original-film:only-child){grid-template-columns:minmax(0,1fr)}
+  #workspace .cx-desk #fdSource:has(.original-film:only-child) #fdDrop{margin-top:6px;min-height:32px!important;padding:4px!important}
+  #workspace .cx-desk #fdSource:has(.original-film:only-child) #cxSources{margin-top:6px;gap:0 12px}
+  #workspace .cx-desk #fdSource .cx-sources .editor-import button{font-size:12px}
+}
+@media(max-width:649px){
+  #workspace .cx-auto #fdSource .cx-shortcut{display:inline-flex;font-size:12px}
+  #workspace .cx-auto .cx-source-count{margin-right:auto}
+  #workspace .cx-auto #videoPresetDesk{scroll-margin-top:72px}
+  #workspace .cx-auto #videoPresetDesk{order:3}
+  #workspace .cx-auto #fdDrop span{display:none}
+  #workspace .cx-auto #fdSource #fdDrop{min-height:80px!important}
+  #workspace .cx-desk #fdSource:has(.original-film:only-child) #fdDrop{max-width:100%}
+}
+@media(max-width:520px){
+  #workspace .cx-hero #studioHeading{font-size:19px!important}
+  #workspace .cx-hero .mode-choice button{padding-inline:9px}
+  #workspace .cx-hero .mode-choice svg{display:none}
+  #workspace .cx-desk #benchmarkField .benchmark-pick{grid-template-columns:1fr}
+  #workspace .cx-desk :is(.cx-options,.preset-prompts,.inspector-adv)>summary small{font-size:11.5px}
+  #workspace .cx-manual :is(.chapter-audio,.chapter-options,.segment-head,.segment-head-actions){flex-wrap:wrap;min-width:0}
+  #workspace .cx-manual .cx-chapter-nav{top:58px;flex-wrap:wrap;justify-content:flex-start}
+  #workspace .cx-manual .cx-chapter-nav #scope{flex:1 0 100%}
+  #workspace .cx-manual #scope .scope{min-width:80px;padding:5px 3px}
+  #workspace .cx-manual :is(#chapterBlock,.cx-effects,#videoPresetDesk){scroll-margin-top:185px}
+}
+@media(min-width:756px) and (max-width:962px){
+  #workspace .cx-manual .cx-chapter-nav{flex-wrap:wrap;justify-content:flex-start}
+  #workspace .cx-manual .cx-chapter-nav #scope{flex:1 0 100%}
+  #workspace .cx-manual :is(#chapterBlock,.cx-effects,#videoPresetDesk){scroll-margin-top:185px}
+}
+@media(max-width:1100px){
+  #workspace .cx-desk #cxLength .output-range>span{display:none}
+  #workspace .cx-desk #cxLength .output-range{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  #workspace .cx-desk #cxLength .output-range label{justify-content:center;padding-inline:4px!important}
+  #workspace .cx-desk .cx-brief textarea#bodyDirection{min-height:68px}
+}
+@media(min-width:650px) and (max-width:841px){
+  #workspace .cx-auto .cx-sources:has(#suite-library-picker){display:grid;grid-template-columns:auto 1fr;column-gap:16px}
+  #workspace .cx-auto .cx-sources:has(#suite-library-picker) :is(button,#suite-library-picker){justify-self:start}
+  #workspace .cx-auto .cx-sources small{grid-column:1/-1}
+  #workspace .cx-manual .cx-chapter-nav{top:62px}
+}
+@media(max-height:690px){
+  #workspace .cx-manual #fdSource #fdDrop span{display:none}
+  #workspace .cx-manual #fdSource #fdDrop{min-height:52px!important}
+}

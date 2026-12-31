@@ -1,0 +1,7 @@
+#transition-controls{min-width:0}
+.transition-fields:not([hidden]){display:grid;gap:10px}
+.transition-fields label{display:grid;gap:4px;min-width:0}
+.transition-fields select,.transition-fields input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.transition-empty,.transition-info{margin:2px 0;color:var(--muted);font-size:12px;line-height:1.5}
+.transition-actions{display:flex;gap:6px;flex-wrap:wrap}
+#picture-stack>.transition-glass{position:absolute;inset:0;z-index:99999;pointer-events:none}

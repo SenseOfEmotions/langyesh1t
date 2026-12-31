@@ -1,0 +1,22 @@
+{
+  "terrain": {
+    "峡谷地形": "舞台素材/峡谷地图/terrain.png"
+  },
+  "height": {
+    "峡谷高度图": "舞台素材/峡谷地图/heights.png"
+  },
+  "roles": {
+    "打野": "舞台素材/分路图标/role-jungle.png",
+    "中路": "舞台素材/分路图标/role-mid.png",
+    "辅助": "舞台素材/分路图标/role-roam.png",
+    "对抗": "舞台素材/分路图标/role-top.png",
+    "发育": "舞台素材/分路图标/role-bottom.png"
+  },
+  "equipment": {
+    "抵抗之靴": "舞台素材/装备图标/face-1422.png",
+    "追击刀锋": "舞台素材/装备图标/face-1523.png",
+    "贪婪之噬": "舞台素材/装备图标/face-1533.png",
+    "回响之杖": "舞台素材/装备图标/face-1233.png"
+  },
+  "fonts": {}
+}
